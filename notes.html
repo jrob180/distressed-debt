@@ -397,6 +397,55 @@
     const b = $("dBody"), m = c.main, ai = c.ai || {}, f = c.filing || {}; b.innerHTML = ""; b.scrollTop = 0;
     $("dTitle").textContent = title(c); $("dSub").textContent = `Score ${c.score} · ${c.confidence.toLowerCase()} confidence · ${c.county}${c.case ? " case " + c.case : ""}`;
     star(c, $("dStar"));
+    const deal = c.deal || {};
+    if (deal.property_name || deal.lender || c.filing) {
+      const p = panel("DEAL INFORMATION");
+      const rows = [
+        ["Property Name", deal.property_name || c.filing?.property_address || (c.main && c.main.address)],
+        ["Lender", deal.lender || lender(c)],
+        ["Original Lender", deal.original_lender || deal.lender],
+        ["Borrowing Entity", deal.borrowing_entity || borrower(c)],
+        ["Attorney", [deal.attorney, deal.attorney_phone].filter(Boolean).join(" | ")],
+        ["Attorney Firm", deal.attorney_firm],
+        ["Asset Type", deal.asset_type || (c.main && c.main.use)],
+        ["CMBS Loan", deal.cmbs_loan],
+        ["SBA Loan", deal.sba_loan],
+        ["Note Date", deal.note_date],
+        ["Note Amount $", deal.note_amount != null ? money(deal.note_amount) : null],
+        ["Note Rate %", deal.note_rate != null ? deal.note_rate + "%" : null],
+        ["Default Date", deal.default_date],
+        ["Maturity Date", deal.maturity_date],
+        ["Default Rate %", deal.default_rate != null ? deal.default_rate + "%" : null],
+        ["Unpaid Principal", deal.upb != null ? money(deal.upb) : (c.owed != null ? money(c.owed) : null)],
+        ["Case Number", c.case],
+        ["County", c.county],
+      ];
+      const t = el("table", "srcrow");
+      rows.forEach(([k, v]) => {
+        if (v == null || v === "") return;
+        const tr = el("tr");
+        tr.append(el("td", "", k));
+        const td = el("td");
+        if (k === "Property Name" && v) {
+          const a = document.createElement("a");
+          a.href = "https://www.google.com/maps/search/?" + new URLSearchParams({ api: "1", query: String(v) });
+          a.target = "_blank"; a.rel = "noopener"; a.textContent = v;
+          td.append(a);
+        } else if (k === "Attorney" && deal.attorney_phone) {
+          td.textContent = deal.attorney ? deal.attorney + " | " : "";
+          const a = document.createElement("a");
+          a.href = "tel:" + String(deal.attorney_phone).replace(/[^\d+]/g, "");
+          a.textContent = deal.attorney_phone;
+          td.append(a);
+        } else {
+          td.textContent = v;
+        }
+        tr.append(td); t.append(tr);
+      });
+      p.append(t);
+      if (deal.story) p.append(el("p", "note", deal.story));
+      b.append(p);
+    }
     if (ai.summary) { const p = panel("AI REVIEW"); p.append(el("p", "note", "Claude's opinion, based on the sourced facts below."), el("p", "", ai.summary)); p.append(kv([["Why they might sell", ai.why_buy], ["Next step", ai.next_step]])); if (ai.red_flags?.length) { p.append(el("p", "note", "Watch out for:")); const u = el("ul"); ai.red_flags.forEach((x) => u.append(el("li", "", x))); p.append(u); } b.append(p); }
     b.append(loanPanel(c));
     b.append(calculator(c));
