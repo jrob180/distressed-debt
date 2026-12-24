@@ -7,7 +7,8 @@ Finds commercial foreclosures whose loan might be worth buying, and writes notes
     python3 notes.py --rescore    # only re-apply imports, filings and scoring; no court download
 
 Automatic:  Hillsborough County, FL (the clerk's public bulk files, publicrec.hillsclerk.com)
-By import:  New York, Miami-Dade, Palm Beach, Collier, Lee -> imports/notes/*.csv
+By import:  New York, Palm Beach, Collier, Lee -> imports/notes/*.csv
+Miami-Dade:  python3 dade.py --pull (OCS RPMF commercial + non-homestead), then PDFs in imports/miami-dade/
             (NYSCEF's terms ban bots and the auction calendars' robots.txt disallows them, so neither is scraped.)
 Enriched with Florida's statewide parcel roll (value, use, size, sales), or PLUTO + ACRIS for New York City.
 """
@@ -901,13 +902,33 @@ def all_filings():
 
 
 def dade_cases():
-    """Complaints read by dade.py."""
+    """Complaints read by dade.py, plus OCS case list from dade_ocs (RPMF commercial + non-homestead)."""
     out = []
+    meta = load(os.path.join(ROOT, "notes_dade_cases.json"), {})
     for cid, x in load(os.path.join(ROOT, "notes_dade.json"), {}).items():
         a = x.get("lender_attorney") or {}
         people = [{"name": p.get("name"), "firm": ", ".join(t for t in (p.get("title"), p.get("company")) if t) or "Lender", "phone": p.get("phone"), "email": p.get("email")} for p in x.get("lender_people") or [] if p.get("name")]
-        out.append({"id": cid, "case": x["case_number"], "style": f"{x.get('plaintiff') or 'Lender not named'} vs {x.get('borrower') or (x.get('defendants') or ['borrower not named'])[0]}", "case_type": "Mortgage foreclosure - Commercial", "filed": iso(x.get("filed")), "judge": None, "status": "Open", "county": "Miami-Dade", "state": "FL",
-                    "source": "Complaint downloaded from the Miami-Dade Clerk", "defendants": [{"name": d, "address": ""} for d in x.get("defendants") or [x.get("borrower")] if d], "plaintiffs": [{"name": x.get("plaintiff") or "", "address": ""}], "attorneys": people + ([a] if a.get("name") else []), "events": [], "recorded": [], "import_address": x.get("property_address"), "import_debt": None, "debt_floor": None})
+        case_no = x.get("case_number") or ""
+        m = meta.get(case_no) or {}
+        kind_label = "Mortgage foreclosure - Commercial" if (m.get("rpmf_kind") or "commercial") == "commercial" else "Mortgage foreclosure - Non-homestead"
+        out.append({"id": cid, "case": case_no, "style": f"{x.get('plaintiff') or 'Lender not named'} vs {x.get('borrower') or (x.get('defendants') or ['borrower not named'])[0]}", "case_type": kind_label, "filed": iso(x.get("filed")), "judge": None, "status": "Open", "county": "Miami-Dade", "state": "FL",
+                    "source": "Complaint downloaded from the Miami-Dade Clerk", "defendants": [{"name": d, "address": ""} for d in x.get("defendants") or [x.get("borrower")] if d], "plaintiffs": [{"name": x.get("plaintiff") or "", "address": ""}], "attorneys": people + ([a] if a.get("name") else []), "events": [], "recorded": [], "import_address": x.get("property_address"), "import_debt": None, "debt_floor": None,
+                    "is_new": bool(m.get("is_new", True)), "rpmf_kind": m.get("rpmf_kind") or "commercial"})
+    # OCS hits not yet paired with a complaint PDF: surface as light rows so the UI can show "new"
+    have = {c["case"] for c in out}
+    for case_no, m in meta.items():
+        if case_no in have:
+            continue
+        if m.get("rpmf_kind") not in ("commercial", "non_homestead"):
+            continue
+        kind_label = "Mortgage foreclosure - Commercial" if m["rpmf_kind"] == "commercial" else "Mortgage foreclosure - Non-homestead"
+        cid = "MD-" + re.sub(r"[^A-Za-z0-9]+", "-", case_no).strip("-")
+        style = m.get("style") or case_no
+        parts = re.split(r"\s+vs?\.?\s+", style, maxsplit=1, flags=re.I)
+        pl, br = (parts[0], parts[-1]) if len(parts) > 1 else ("", style)
+        out.append({"id": cid, "case": case_no, "style": style, "case_type": kind_label, "filed": iso(m.get("filing_date")), "judge": None, "status": "Open", "county": "Miami-Dade", "state": "FL",
+                    "source": "Miami-Dade OCS case list (complaint not read yet)", "defendants": [{"name": br, "address": ""}] if br else [], "plaintiffs": [{"name": pl, "address": ""}] if pl else [], "attorneys": [], "events": [], "recorded": [], "import_address": None, "import_debt": None, "debt_floor": None,
+                    "is_new": bool(m.get("is_new", True)), "rpmf_kind": m["rpmf_kind"], "ocs_only": True})
     return out
 
 
@@ -1019,7 +1040,11 @@ def finish(cases):
     save(os.path.join(CACHE, "left-out.json"), held)
     cases = [c for c in cases if not gaps[c["id"]]]
     log(f"left out {len(held)} deals without complete loan details (listed in .cache/notes/left-out.json)")
-    cases.sort(key=lambda c: -c["score"])
+    for c in cases:
+        c.setdefault("is_new", False)
+        # Drop hollow non-Miami import stubs that never got loan details (already removed via gaps);
+        # keep explicit Miami-Dade rows that cleared the loan gate.
+    cases.sort(key=lambda c: (-int(bool(c.get("is_new"))), -c["score"]))
     data = {"built": datetime.now().isoformat(timespec="minutes"), "cases": cases}
     with open(os.path.join(ROOT, "notes.js"), "w") as f:
         f.write("window.NOTES = " + json.dumps(data, separators=(",", ":"), default=str).replace("<", "\\u003c") + ";\n")

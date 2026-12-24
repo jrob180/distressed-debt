@@ -65,6 +65,25 @@ def take(path):
     return cid, {**x, "case_number": case}
 
 
+def pull(days=14, download=False, limit=0):
+    """Search OCS and optionally download Complaint/Note PDFs."""
+    import dade_ocs
+    client = dade_ocs.OCS()
+    if not client.login():
+        raise SystemExit("OCS login failed")
+    rows = client.search_rpmf(days)
+    dade_ocs.save_meta(rows)
+    if download:
+        for i, case in enumerate(rows):
+            if limit and i >= limit:
+                break
+            try:
+                client.pull_complaint_pdfs(case, DROP)
+            except Exception as e:  # noqa: BLE001
+                N.log(f"pull docs {case.get('case_number')}: {e}")
+    return rows
+
+
 def run():
     os.makedirs(DROP, exist_ok=True)
     got, new = N.load(STORE, {}), []
@@ -89,6 +108,16 @@ def run():
 
 
 if __name__ == "__main__":
+    if "--pull" in sys.argv:
+        days = 14
+        if "--days" in sys.argv:
+            days = int(sys.argv[sys.argv.index("--days") + 1])
+        limit = 0
+        if "--limit" in sys.argv:
+            limit = int(sys.argv[sys.argv.index("--limit") + 1])
+        pull(days, download="--download" in sys.argv, limit=limit)
+        if "--pdfs-only" in sys.argv or "--download" in sys.argv and "--no-parse" in sys.argv:
+            raise SystemExit(0)
     while True:
         if run() and not os.environ.get("DADE_STORE"):
             subprocess.run([sys.executable, os.path.join(N.ROOT, "cites.py")])

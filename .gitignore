@@ -13,3 +13,6 @@ deploy/nyc-distress-map/notes.js
 # court documents downloaded by hand
 filings/
 imports/miami-dade/
+
+.env.dade
+notes_dade_cases.json

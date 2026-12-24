@@ -87,6 +87,7 @@
   .card .when { color: var(--text-2); font-size: 12px; white-space: nowrap; }
   .card .sub { color: var(--text-2); font-size: 12.5px; margin-top: 2px; }
   .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tag.new { background: #1a5f2a; color: #d4f5dc; font-weight: 600; }
   .tag { font-size: 12px; display: inline-flex; align-items: center; gap: 5px; background: var(--surface-2);
     border-radius: 999px; padding: 2px 9px; }
   .more { width: 100%; padding: 9px; border: 1px dashed var(--line); border-radius: 10px; background: none; cursor: pointer; color: var(--text-2); }
@@ -293,7 +294,8 @@
   const money = (n) => { if (n == null) return "—"; const a = Math.abs(n), s = n < 0 ? "-$" : "$"; return a >= 1e6 ? s + (a / 1e6).toFixed(a >= 1e7 ? 1 : 2).replace(/\.?0+$/, "") + "M" : s + Math.round(a / 1000) + "K"; };
   const day = (s) => { const d = new Date(s + "T12:00:00"); return !s || isNaN(d) ? "—" : d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); };
   const S = Object.assign({ q: "", kind: "commercial", lender: "", county: "", min: "0", sort: "score", saved: false }, store.get("filters", {}));
-  let saved = new Set(store.get("saved", [])), notes = store.get("notes", {}), calc = store.get("calc", {}), cur = [], openId = null;
+  let saved = new Set(store.get("saved", [])), seen = new Set(store.get("seen", [])), notes = store.get("notes", {}), calc = store.get("calc", {}), cur = [], openId = null;
+  const isNew = (c) => c.is_new && !seen.has(c.id);
   const local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
   document.body.classList.toggle("islocal", local);
   const borrower = (c) => c.style.split(/\s+vs?\.?\s+/i).slice(1).join(" vs ") || c.style, lender = (c) => c.style.split(/\s+vs?\.?\s+/i)[0];
@@ -324,9 +326,11 @@
       const sc = el("span", "score", c.score); sc.title = "Score out of 100";
       a.append(el("small", "", [c.main?.use || "No property matched", c.county].join(" · "))); v.append(el("small", "", c.owed ? `${c.debt_source === "estimate" ? "~" : ""}${money(c.owed)} owed` : "value"));
       top.append(sc, a, v, s);
+      if (isNew(c)) tags.append(el("span", "tag new", "New"));
       tags.append(el("span", "tag", c.lender_label), el("span", "tag", (c.stage || "").startsWith("Decided") ? "Judge decided " + day(c.stage_date) : c.auction ? "Auction " + day(c.auction) : c.days != null ? `Filed ${c.days} days ago` : "Filing date unknown"), el("span", "tag", c.loan?.original && !c.loan.sure ? `Possible loan: ${money(c.loan.original)}` : c.loan?.original ? `Loan ${money(c.loan.original)}` : "Loan amount not found"));
       if (c.recorded.some((r) => /released|satisfied/i.test(r[1])) && c.state === "FL") tags.append(el("span", "tag warn", "Possible payoff"));
       if (c.reposted?.length) tags.append(el("span", "tag", "Sale put off before"));
+      if (c.rpmf_kind) tags.append(el("span", "tag", c.rpmf_kind === "commercial" ? "RPMF commercial" : "RPMF non-homestead"));
       d.append(top); d.append(el("p", "", c.ai?.summary || `${lender(c)} v. ${borrower(c)}`)); d.append(tags);
       d.onclick = () => open(c); d.onkeydown = (e) => { if (e.key === "Enter" && e.target === d) open(c); };
       d.onmouseenter = () => marks[c.id]?.setStyle({ radius: 12 }); d.onmouseleave = () => marks[c.id]?.setStyle({ radius: 7 });
@@ -388,7 +392,9 @@
   const kv = (rows) => { const d = el("dl", "kv"); rows.forEach(([k, v, src]) => { if (v == null || v === "") return; const x = el("dd", "", v); if (src) x.append(src); d.append(el("dt", "", k), x); }); return d; };
   const link = (t, h) => { const a = el("a", "", t); a.href = h; a.target = "_blank"; a.rel = "noopener"; return a; };
   function open(c) {
-    openId = c.id; const b = $("dBody"), m = c.main, ai = c.ai || {}, f = c.filing || {}; b.innerHTML = ""; b.scrollTop = 0;
+    openId = c.id;
+    if (c.is_new && !seen.has(c.id)) { seen.add(c.id); store.set("seen", [...seen]); list(); }
+    const b = $("dBody"), m = c.main, ai = c.ai || {}, f = c.filing || {}; b.innerHTML = ""; b.scrollTop = 0;
     $("dTitle").textContent = title(c); $("dSub").textContent = `Score ${c.score} · ${c.confidence.toLowerCase()} confidence · ${c.county}${c.case ? " case " + c.case : ""}`;
     star(c, $("dStar"));
     if (ai.summary) { const p = panel("AI REVIEW"); p.append(el("p", "note", "Claude's opinion, based on the sourced facts below."), el("p", "", ai.summary)); p.append(kv([["Why they might sell", ai.why_buy], ["Next step", ai.next_step]])); if (ai.red_flags?.length) { p.append(el("p", "note", "Watch out for:")); const u = el("ul"); ai.red_flags.forEach((x) => u.append(el("li", "", x))); p.append(u); } b.append(p); }
