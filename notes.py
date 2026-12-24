@@ -1064,23 +1064,12 @@ def loan_brief(L):
 
 
 def main():
-    base = os.path.join(CACHE, "court.json")
-    if "--rescore" in sys.argv and os.path.exists(base):
-        court = load(base, [])
-    else:
-        court = hillsborough()
-        with ThreadPoolExecutor(8) as ex:
-            court = list(ex.map(enrich, court))
-        errs = [c["match_error"] for c in court if c["match_error"]]
-        if errs:
-            log(f"  property lookup failed for {len(errs)} cases, e.g. {errs[0]}")
-        save(base, court)
-    # Miami-Dade only for now (other geographies paused)
-    court = []
+    # Miami-Dade only (other geographies paused). Do not load Hillsborough/Texas caches.
+    log("notes.py: Miami-Dade only")
     imp = dade_cases()
     with ThreadPoolExecutor(6) as ex:
         imp = list(ex.map(enrich, imp))
-    cases = imp
+    cases = [c for c in imp if c.get("county") == "Miami-Dade"]
     if "--no-comps" not in sys.argv:
         add_comps(cases)
     if "--no-ai" not in sys.argv:
