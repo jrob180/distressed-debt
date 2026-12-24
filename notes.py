@@ -1038,7 +1038,7 @@ def finish(cases):
     gaps = {c["id"]: missing(c) for c in cases}
     held = [{"id": c["id"], "case": c["style"], "county": c["county"], "missing": gaps[c["id"]]} for c in cases if gaps[c["id"]]]
     save(os.path.join(CACHE, "left-out.json"), held)
-    cases = [c for c in cases if not gaps[c["id"]]]
+    cases = [c for c in cases if not gaps[c["id"]] and c.get("county") == "Miami-Dade"]
     log(f"left out {len(held)} deals without complete loan details (listed in .cache/notes/left-out.json)")
     for c in cases:
         c.setdefault("is_new", False)
@@ -1075,11 +1075,12 @@ def main():
         if errs:
             log(f"  property lookup failed for {len(errs)} cases, e.g. {errs[0]}")
         save(base, court)
-    imp = imported() + collier_sales() + dade_cases()
+    # Miami-Dade only for now (other geographies paused)
+    court = []
+    imp = dade_cases()
     with ThreadPoolExecutor(6) as ex:
         imp = list(ex.map(enrich, imp))
-    by_document(court)
-    cases = court + imp + texas_cases()
+    cases = imp
     if "--no-comps" not in sys.argv:
         add_comps(cases)
     if "--no-ai" not in sys.argv:
