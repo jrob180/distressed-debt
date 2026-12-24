@@ -1,0 +1,15 @@
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
+.env*
+.vercel/
+# publish.sh recreates these from the project folder
+deploy/nyc-distress-map/cites/
+deploy/nyc-distress-map/data.js
+deploy/nyc-distress-map/index.html
+deploy/nyc-distress-map/notes.html
+deploy/nyc-distress-map/notes.js
+# court documents downloaded by hand
+filings/
+imports/miami-dade/

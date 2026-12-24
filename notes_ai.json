@@ -1,0 +1,1559 @@
+{
+ "HC-25-CA-012218": {
+  "id": "HC-25-CA-012218",
+  "lender_type": "seller",
+  "borrower": "Cedric Powell",
+  "summary": "Seller-financers, led by Jolinda Crump, are foreclosing a first mortgage on 14041 N. Florida Ave, Tampa, against Cedric Powell.",
+  "why_buy": "Individual sellers holding a 3% note may prefer cash now over finishing the case and possibly taking the property back.",
+  "red_flags": [
+   "Judgment entered but no sale scheduled",
+   "Attorney fees still reserved",
+   "City of Tampa code lien, adjudged inferior",
+   "Unknown tenants named"
+  ],
+  "next_step": "Ask plaintiffs' counsel whether they would assign the judgment for cash.",
+  "collateral_doubt": false,
+  "hash": "4e861c9f7f669eb69f1e24ae42cb0f25ab3d2f27"
+ },
+ "HC-25-CA-012326": {
+  "id": "HC-25-CA-012326",
+  "lender_type": "private",
+  "borrower": "MVA Properties Investor LLC",
+  "summary": "Private lender Azben is foreclosing a 2025 first mortgage on a house at 11016 Tahiti Isle Lane, Tampa.",
+  "why_buy": "Azben might sell its judgment rather than take the house, but only if the November sale did not already happen.",
+  "red_flags": [
+   "November 18 sale date passed, result unknown",
+   "December clerk deed to HOA for $2,100",
+   "Cross-collateralized with other Azben loans",
+   "House, not commercial; 25% judgment interest"
+  ],
+  "next_step": "Check the docket for the sale result and read the December 3 deed.",
+  "collateral_doubt": false,
+  "hash": "a94fdefa5839020df352f6ed54051814a1194aa0"
+ },
+ "HC-25-CA-012609": {
+  "id": "HC-25-CA-012609",
+  "lender_type": "small_balance_trust",
+  "borrower": "Miranda Landa Services LLC",
+  "summary": "A Velocity securitization trust is foreclosing on Miranda Landa Services' small Tampa office at 6706 N Armenia Avenue (original loan $329,000).",
+  "why_buy": "Weak but possible: securitized small-balance loan in litigation for about a year; the servicer might accept a sale if trust rules permit.",
+  "red_flags": [
+   "Borrower also faces Citibank trust foreclosure on house",
+   "Confirm 2023 $340,000 Imperiale mortgage was satisfied",
+   "2026 lis pendens shown here appears to be Citibank's",
+   "Unknown tenants named; loan is cross-collateralized"
+  ],
+  "next_step": "Ask Velocity's servicer whether the trust permits selling this loan.",
+  "collateral_doubt": false,
+  "hash": "048f895f6f0b6c3ca0e43a64f6712c4e29954156"
+ },
+ "HC-25-CA-013040": {
+  "id": "HC-25-CA-013040",
+  "lender_type": "seller",
+  "borrower": "4602 North Nebraska Avenue, LLC",
+  "summary": "Gregory Williams, apparently a seller-financer, is foreclosing on a medical or professional office at 4602 North Nebraska Avenue, Tampa.",
+  "why_buy": "An individual holding a balloon note may prefer a cash buyout to litigating and owning a 1928 office building.",
+  "red_flags": [
+   "Maturity, rate and payment not recorded",
+   "Recorded mortgage copy may be incomplete",
+   "Guarantor James Pendergraft IV is involved",
+   "Unknown tenants named"
+  ],
+  "next_step": "Ask Williams's counsel about a note sale and request the promissory note.",
+  "collateral_doubt": false,
+  "hash": "db13051e490f4d93dbe2ef3604f51e02b4f9ad8e"
+ },
+ "HC-26-CA-000042": {
+  "id": "HC-26-CA-000042",
+  "lender_type": "note_buyer",
+  "borrower": "BlackJes Homes LLC",
+  "summary": "RCAF Acquisition Trust foreclosed a former Kiavi loan on a house at 2620 East North Bay Street, Tampa.",
+  "why_buy": "No loan appears left to buy: records show judgment, then an October 2026 clerk deed to RCAF.",
+  "red_flags": [
+   "Auction apparently already held",
+   "House, not commercial",
+   "February 2026 deed for $120,000 needs explanation"
+  ],
+  "next_step": "Confirm the certificate of title, then ask RCAF about buying the house.",
+  "collateral_doubt": false,
+  "hash": "ffd28a9cc6c73c458a2bc2f8ab117b95d3a4b445"
+ },
+ "HC-26-CA-000140": {
+  "id": "HC-26-CA-000140",
+  "lender_type": "private",
+  "borrower": "MOCS, LLC",
+  "summary": "NIKN and Jo-Rock, co-owners of the loan, are foreclosing on a church building at 1908 North 36th Street, Tampa.",
+  "why_buy": "Probably none: December 2026 records show mortgage satisfactions, including a 2023 instrument, and a released lis pendens.",
+  "red_flags": [
+   "Loan may already be paid off",
+   "City of Tampa judgments recorded June 2026",
+   "Keckler and Pay At Close also sued MOCS",
+   "Loan split 50/50 between two holders"
+  ],
+  "next_step": "Pull the December satisfactions and release to confirm whether this loan closed.",
+  "collateral_doubt": false,
+  "hash": "19c5058a3e840412e5d53592a9eefcacc43b5334"
+ },
+ "HC-26-CA-000360": {
+  "id": "HC-26-CA-000360",
+  "lender_type": "bank",
+  "borrower": "AMOJW Realty, LLC",
+  "summary": "PrinsBank is foreclosing a former Synovus mortgage against AMOJW Realty, apparently on a restaurant property in Valrico.",
+  "why_buy": "A bank facing other claimants and code issues may prefer a clean note sale, though a consent judgment could speed auction.",
+  "red_flags": [
+   "DJ Funding holds separate claims and judgments",
+   "Synovus-to-PrinsBank chain unconfirmed; 2026 PSB assignment",
+   "County code enforcement records and lien",
+   "Consent to judgment on docket"
+  ],
+  "next_step": "Ask PrinsBank about a note sale before judgment or auction is set.",
+  "collateral_doubt": false,
+  "hash": "ebb7f048a9fb31eafe3517f649407c6f58896f36"
+ },
+ "HC-26-CA-000834": {
+  "id": "HC-26-CA-000834",
+  "lender_type": "life_company",
+  "borrower": "Diva Properties, LLC",
+  "summary": "Best Meridian, an insurer, is foreclosing a large first mortgage on an Avila estate lot owned through Diva Properties.",
+  "why_buy": "The loan has matured, and an insurer may prefer cash to owning and carrying a very large house.",
+  "red_flags": [
+   "Lis pendens lot differs from mortgage lot",
+   "House, not commercial",
+   "HOA and Imagine That liens recorded",
+   "Giannakopouloses named; 2023 mortgage also indexed"
+  ],
+  "next_step": "Match 901 Palacio De Avila's legal description to Lot 10, Block 2.",
+  "collateral_doubt": true,
+  "hash": "23b47e92ab6985db9a3c567069dea01227591b19"
+ },
+ "HC-26-CA-000950": {
+  "id": "HC-26-CA-000950",
+  "lender_type": "small_balance_trust",
+  "borrower": "Out Fast Properties LLC",
+  "summary": "A Velocity securitization trust is foreclosing on Out Fast Properties, possibly over a house at 3906 West La Salle Street, Tampa.",
+  "why_buy": "No specific reason shown; a servicer might sell a defaulted loan, especially one tangled by cross-collateral clauses.",
+  "red_flags": [
+   "Supplied lis pendens belongs to another case",
+   "Cross-collateral with other properties",
+   "City of Tampa named; code records",
+   "House, not commercial"
+  ],
+  "next_step": "Pull the correct lis pendens for this case and confirm the property.",
+  "collateral_doubt": true,
+  "hash": "b69e37366b3d527d40c1f04df5caaf069e3b08a4"
+ },
+ "HC-26-CA-001861": {
+  "id": "HC-26-CA-001861",
+  "lender_type": "note_buyer",
+  "borrower": "Meadow Ridge I LLC",
+  "summary": "Bay Area Lending Services is foreclosing a former PJC Nelson mortgage on a lot at 1931 Meadowridge Drive, Valrico.",
+  "why_buy": "A small private holder with a December 2026 judgment may accept cash now instead of waiting for auction.",
+  "red_flags": [
+   "Judgment total conflicts with its line items",
+   "No assignment from PJC Nelson reviewed",
+   "Assessor shows vacant land",
+   "County and Victor Cruz also named"
+  ],
+  "next_step": "Check for an amended judgment, sale date and recorded assignment.",
+  "collateral_doubt": false,
+  "hash": "ac15ba95033edd3101e305e9006a6f456c80c25b"
+ },
+ "HC-26-CA-002635": {
+  "id": "HC-26-CA-002635",
+  "lender_type": "small_balance_trust",
+  "borrower": "Aston Enterprises, LLC",
+  "summary": "A Velocity securitization trust is foreclosing on a house at 8306 Old Town Drive, Tampa, owned by Aston Enterprises.",
+  "why_buy": "Default within a year of origination might prompt a servicer to sell, but nothing shows willingness.",
+  "red_flags": [
+   "House, not commercial",
+   "Microf, Fox Capital and HOA also named",
+   "No assignment to the trust reviewed",
+   "Cross-collateral clause covers other obligations"
+  ],
+  "next_step": "Ask the servicer whether the trust will sell this defaulted loan.",
+  "collateral_doubt": false,
+  "hash": "9008f7eb2195972ece5b5ee6740444fef11ee325"
+ },
+ "HC-26-CA-002873": {
+  "id": "HC-26-CA-002873",
+  "lender_type": "private",
+  "borrower": "Murmax & Sons, Incorporated",
+  "summary": "F2 Finance is foreclosing on Murmax & Sons; the property securing the loan is not confirmed.",
+  "why_buy": "A finance company facing an answer and several other parties might take cash, but the data shows no specific reason.",
+  "red_flags": [
+   "Matched house may not be collateral",
+   "No recorded mortgage found",
+   "Belmont HOA and lis pendens suggest other property",
+   "Answer filed; city and roofer named"
+  ],
+  "next_step": "Read the complaint to get the mortgaged property's legal description.",
+  "collateral_doubt": true,
+  "hash": "0aa86e4687f4f4bd399f28e47e0c31bb6c2e5f6f"
+ },
+ "HC-26-CA-003363": {
+  "id": "HC-26-CA-003363",
+  "lender_type": "private",
+  "borrower": "Greg Kelner LLC",
+  "summary": "Vladimir Vykhodets, a private lender, is foreclosing on a house at 2932 Washington Road, Valrico.",
+  "why_buy": "An individual lender dealing with a transferred property and a contested title may prefer a cash exit.",
+  "red_flags": [
+   "Oakline Partners took a deed to the property",
+   "Related Greg 3 and Greg 5 entities sued",
+   "Note unrecorded; rate and maturity unknown",
+   "House, not commercial"
+  ],
+  "next_step": "Ask the plaintiff's counsel for the note and interest in selling.",
+  "collateral_doubt": false,
+  "hash": "493309c451f46016a9761a2108ade33c6ed8873b"
+ },
+ "HC-26-CA-003383": {
+  "id": "HC-26-CA-003383",
+  "lender_type": "private",
+  "borrower": "Likely Tereso and Alyssa Rodriguez (Norguard is the named defendant)",
+  "summary": "PMP Asset, a private lender, is foreclosing on a mobile home property at 6101 Hastings Cove Lane, Plant City.",
+  "why_buy": "A small private lender may prefer cash to taking back a mobile home and clearing other claims.",
+  "red_flags": [
+   "Mobile home, not commercial",
+   "Norguard judgments and state tax liens indexed",
+   "Lis pendens names the wrong county",
+   "Cross-collateral and separate unreviewed mortgage arrangement"
+  ],
+  "next_step": "Run title to confirm the owner and Norguard's lien priority.",
+  "collateral_doubt": false,
+  "hash": "2a312c33c48ac477ed62775275eeeeef14b018f5"
+ },
+ "HC-26-CA-003422": {
+  "id": "HC-26-CA-003422",
+  "lender_type": "small_balance_trust",
+  "borrower": "Anthony and Denise Galluzzi (apparent)",
+  "summary": "Computershare is foreclosing, apparently on the Galluzzis' home. The HOA named in the case title looks like a co-defendant, not the borrower.",
+  "why_buy": "No clear reason: this looks like a securitized home loan, and trustees rarely sell single loans.",
+  "red_flags": [
+   "Likely house, not commercial",
+   "Matched parcels are HOA common area",
+   "HOA and development district named",
+   "No recorded mortgage found"
+  ],
+  "next_step": "Pull the complaint to identify the mortgaged address, borrower and loan owner.",
+  "collateral_doubt": true,
+  "hash": "c23e94d5a2bb382dd4ae10ef0c48aee55b90765b"
+ },
+ "HC-26-CA-003451": {
+  "id": "HC-26-CA-003451",
+  "lender_type": "small_balance_trust",
+  "borrower": "MR Investments & Trade LLC",
+  "summary": "Pacific RBLF Funding Trust is foreclosing on a loan to MR Investments & Trade LLC; the property is not identified.",
+  "why_buy": "A funding trust may sell defaulted loans, but nothing in this case shows it wants to.",
+  "red_flags": [
+   "No property matched",
+   "No recorded mortgage found",
+   "Two individual co-defendants",
+   "Unknown tenants named"
+  ],
+  "next_step": "Pull the complaint and lis pendens for the mortgage and property address.",
+  "collateral_doubt": true,
+  "hash": "0d051eed293fb7745e231eaaa4e47f95f22daaca"
+ },
+ "HC-26-CA-003482": {
+  "id": "HC-26-CA-003482",
+  "lender_type": "life_company",
+  "borrower": "Headspace Properties Inc",
+  "summary": "Pacific Life is foreclosing a matured short-term loan on a house at 170 East Davis Boulevard, Tampa.",
+  "why_buy": "The loan matured, judgment is entered, and the judgment expressly allows assignment to a buyer who can then credit bid.",
+  "red_flags": [
+   "House, not commercial",
+   "Judgment interest math looks inconsistent",
+   "No assignment from National Loan Funding reviewed",
+   "Sale status not shown"
+  ],
+  "next_step": "Check the sale date, then ask Pacific Life's counsel about buying the judgment.",
+  "collateral_doubt": false,
+  "hash": "4e22259d4b0b4fe064200b71a678cbfc1b5973cf"
+ },
+ "HC-26-CA-004042": {
+  "id": "HC-26-CA-004042",
+  "lender_type": "note_buyer",
+  "borrower": "Captiva Club Apartment Group, LLC",
+  "summary": "Precedent Asset Management is foreclosing a 2023 City National Bank loan on the 360-unit Captiva Club Apartments in Tampa.",
+  "why_buy": "Plaintiff appears to have taken over a bank loan and may resell at the right price; nothing shows it wants to.",
+  "red_flags": [
+   "No assignment to plaintiff shown",
+   "Stolar Capital has cure rights",
+   "Tenant-in-common co-owners, guarantors also sued",
+   "Moved to Complex Business Litigation"
+  ],
+  "next_step": "Pull the assignment chain into Precedent, then ask about buying the loan.",
+  "collateral_doubt": false,
+  "hash": "ac3cc3ff54051dee1a3760907742b84169800bd6"
+ },
+ "HC-26-CA-004081": {
+  "id": "HC-26-CA-004081",
+  "lender_type": "life_company",
+  "borrower": "FDF Enterprises FL LLC",
+  "summary": "Pacific Life is foreclosing on a loan to FDF Enterprises FL LLC; the property is not identified.",
+  "why_buy": "An insurer might sell a small defaulted loan, but the data gives no specific sign of it.",
+  "red_flags": [
+   "No property matched",
+   "No recorded mortgage found",
+   "Tactical Construction Group named",
+   "Clerk of Courts named"
+  ],
+  "next_step": "Pull the complaint for the property address, loan terms and defendants' interests.",
+  "collateral_doubt": true,
+  "hash": "7406a8efb630815db2f32a385ce4b398e3ac01cc"
+ },
+ "HC-26-CA-004191": {
+  "id": "HC-26-CA-004191",
+  "lender_type": "private",
+  "borrower": "605 Hyde Park LLC",
+  "summary": "Lusso Development is foreclosing its matured 18% second mortgage on a two-unit property at 605 S Newport Ave, Tampa.",
+  "why_buy": "A private lender holding a junior loan behind a city lien may take a discount, if the sale hasn't already happened.",
+  "red_flags": [
+   "Judgment entered; 10/09/2026 sale date passed",
+   "City of Tampa lien ruled superior",
+   "Possible surviving first mortgage",
+   "Lis pendens cites different mortgage instrument"
+  ],
+  "next_step": "Check the clerk docket for the October 9 sale outcome.",
+  "collateral_doubt": false,
+  "hash": "ce0dc6898d2c16e916f893bdfcd108cab6cb8300"
+ },
+ "HC-26-CA-005346": {
+  "id": "HC-26-CA-005346",
+  "lender_type": "private",
+  "borrower": "Gloria Y. Castillo",
+  "summary": "Keith Anderson is foreclosing on a loan to Gloria Castillo; a funeral services company is also named. Property is not identified.",
+  "why_buy": "An individual lender may prefer a lump sum to a drawn-out case.",
+  "red_flags": [
+   "No property matched",
+   "No recorded mortgage found",
+   "Funeral business may occupy or claim interest",
+   "Unknown heirs and others named"
+  ],
+  "next_step": "Pull the complaint and affidavit to identify the property and loan.",
+  "collateral_doubt": true,
+  "hash": "c64a49fd698d3e3fdd947f119eea28fbfe00e41b"
+ },
+ "HC-26-CA-005388": {
+  "id": "HC-26-CA-005388",
+  "lender_type": "private",
+  "borrower": "Miguel Sanchez and Maria Cury",
+  "summary": "Harvey Schonbrun, as trustee, is foreclosing a 2024 interest-only $250,000 mortgage on three Hillsborough lots owned by individuals.",
+  "why_buy": "A private trustee lender might prefer cash now over litigating; nothing in the record shows a wish to sell.",
+  "red_flags": [
+   "Truth in Lending notice: assignee liability",
+   "May be a house, not commercial",
+   "No county property matched",
+   "Individual borrowers; tenants named"
+  ],
+  "next_step": "Look up Myers & Etter Lots 1-3 for use and homestead status.",
+  "collateral_doubt": false,
+  "hash": "62067f00bac0e741da550ae85fe912907be2b3b8"
+ },
+ "HC-26-CA-005391": {
+  "id": "HC-26-CA-005391",
+  "lender_type": "debt_fund",
+  "borrower": "XSC Tampa Investment, LLC",
+  "summary": "AFF V 711 N Florida is foreclosing its 2025 $19.41 million first mortgage on five downtown Tampa parcels.",
+  "why_buy": "A fund lender may prefer a cash exit over contesting contractor liens and taking title.",
+  "red_flags": [
+   "Kast Construction lien recorded July 2026",
+   "Lien contest noticed November 2026",
+   "Assessor value covers only one parcel",
+   "Loan agreement and note not provided"
+  ],
+  "next_step": "Get a title search ranking the Kast lien against AFF's mortgage.",
+  "collateral_doubt": false,
+  "hash": "cfc6249683a06af70299114519cd0c90e9a554ac"
+ },
+ "HC-26-CA-005748": {
+  "id": "HC-26-CA-005748",
+  "lender_type": "note_buyer",
+  "borrower": "Lux Pro Solutions LLC",
+  "summary": "JCMLD and co-plaintiffs are foreclosing an assigned $270,000 interest-only first mortgage on a Tampa duplex at 1213 E New Orleans Ave.",
+  "why_buy": "Private investors facing a lost-note case on a small duplex may prefer cash to litigating.",
+  "red_flags": [
+   "Lost note affidavit",
+   "Original loan exceeds 2025 purchase price",
+   "Co-plaintiffs' ownership not shown by assignment",
+   "Check $100 Nevaeh Consortium deed, November 2025"
+  ],
+  "next_step": "Run title on 1213 E New Orleans, including the Nevaeh deed.",
+  "collateral_doubt": false,
+  "hash": "f35031fbfcd68df2e4b817d5cedbb608c4dd3c5c"
+ },
+ "HC-26-CA-005858": {
+  "id": "HC-26-CA-005858",
+  "lender_type": "note_buyer",
+  "borrower": "Oasis at Ballast Point, LP",
+  "summary": "LCMT NPL Warehouse is foreclosing on Sun Bay Apartments and Palms at Ballast Point, three Tampa apartment properties.",
+  "why_buy": "A holding entity for a non-performing loan may sell; the judgment can be assigned, with credit-bid rights, before a public sale.",
+  "red_flags": [
+   "Judgment recorded December 23, 2026",
+   "Receiver sale process may be underway",
+   "Assignment involving JPMorgan needs release",
+   "City of Tampa also a defendant"
+  ],
+  "next_step": "Ask LCMT now about buying the judgment and the receiver's sale status.",
+  "collateral_doubt": false,
+  "hash": "2bbd4eb9703a2ab0b06bc183a3cbdd0060492c62"
+ },
+ "HC-26-CA-006447": {
+  "id": "HC-26-CA-006447",
+  "lender_type": "small_balance_trust",
+  "borrower": "Tyche Of Florida LLC",
+  "summary": "A Legacy Mortgage Asset Trust is foreclosing 2022 Civic rental loans on a Tampa house, duplexes and another Tampa property.",
+  "why_buy": "A securitization trust might sell defaulted small loans through its servicer; nothing confirms it will.",
+  "red_flags": [
+   "Matched River Dune house not listed collateral",
+   "10905 N 14th St not matched",
+   "No assignment to plaintiff shown",
+   "Residential rentals, not true commercial"
+  ],
+  "next_step": "Confirm which mortgages and addresses the complaint actually forecloses.",
+  "collateral_doubt": true,
+  "hash": "8af7f79078308217320dbba6e2dc74dba57b415f"
+ },
+ "HC-26-CA-006833": {
+  "id": "HC-26-CA-006833",
+  "lender_type": "private",
+  "borrower": "Stephen V. Schmidt",
+  "summary": "Dennis Carlton is foreclosing on a loan to Stephen Schmidt; the property is not identified.",
+  "why_buy": "An individual lender may prefer cash to litigating, but nothing specific supports that here.",
+  "red_flags": [
+   "No property matched",
+   "No recorded mortgage found",
+   "Florida Department of Revenue named",
+   "Unknown tenants named"
+  ],
+  "next_step": "Pull the complaint and check the Revenue Department's claim and priority.",
+  "collateral_doubt": true,
+  "hash": "7e9f3e9781968430a6c59667c07231566868fe12"
+ },
+ "HC-26-CA-007229": {
+  "id": "HC-26-CA-007229",
+  "lender_type": "house_lender",
+  "borrower": "Nelida Pujol Falcon",
+  "summary": "Carrington Mortgage Services is foreclosing on a residential lot in Bay Crest Park owned by an individual.",
+  "why_buy": "No good reason: this looks like a home loan held by a mortgage servicer, not a commercial loan for sale.",
+  "red_flags": [
+   "House rather than commercial",
+   "Contested: answer filed",
+   "Ameritrust and Tribeam also named",
+   "Foreclosed mortgage not identified"
+  ],
+  "next_step": "Skip; revisit only if the property proves commercial.",
+  "collateral_doubt": false,
+  "hash": "0d9c7c94e3b089431a09e908e1ca0a0d87092682"
+ },
+ "HC-26-CA-007433": {
+  "id": "HC-26-CA-007433",
+  "lender_type": "small_balance_trust",
+  "borrower": "Lesly Rodriguez",
+  "summary": "Greene Street Funding Trust II's trustee is foreclosing on unidentified property in a case against Lesly Rodriguez and Vitality Heights LLC.",
+  "why_buy": "Loan trusts can sell defaulted loans, but nothing here shows this one will, or what the collateral is.",
+  "red_flags": [
+   "No property identified",
+   "No recorded mortgage data",
+   "Unknown tenants named",
+   "Vitality Heights LLC role unclear"
+  ],
+  "next_step": "Pull the lis pendens and complaint to identify the property and loan.",
+  "collateral_doubt": true,
+  "hash": "639b85a2b73cd8c4d4c69025d06e9b6ef9b11d6a"
+ },
+ "HC-26-CA-007520": {
+  "id": "HC-26-CA-007520",
+  "lender_type": "private",
+  "borrower": "Howe Tank Lines, Inc.",
+  "summary": "Scott Friedman LLC is foreclosing a 2024 $1.8 million mortgage on Howe Tank Lines' property off Adamo Drive, Tampa.",
+  "why_buy": "A private lender facing a dissolved borrower and a slow case might accept a cash buyout.",
+  "red_flags": [
+   "Same-day $1.5M Bulk Resources mortgage",
+   "Borrower described as dissolved corporation",
+   "Affidavit of non-service filed",
+   "Notary date precedes mortgage date"
+  ],
+  "next_step": "Run title to rank the Bulk Resources mortgage before contacting Friedman.",
+  "collateral_doubt": false,
+  "hash": "f2de34b416778a2d775328f77aa90e63af381f40"
+ },
+ "HC-26-CA-007575": {
+  "id": "HC-26-CA-007575",
+  "lender_type": "house_lender",
+  "borrower": "Jose Luis Hernandez Soler",
+  "summary": "Planet Home Lending is foreclosing a modified home loan on 4719 Carlyle Road, Tampa.",
+  "why_buy": "No good reason: this is a modified home loan with HUD named, not a commercial loan opportunity.",
+  "red_flags": [
+   "House rather than commercial",
+   "HUD and United States named",
+   "Possible separate subordinate mortgage",
+   "No county property matched"
+  ],
+  "next_step": "Skip this case.",
+  "collateral_doubt": false,
+  "hash": "6fc9197282c104cf22f5e2924531742f558899d7"
+ },
+ "HC-26-CA-007803": {
+  "id": "HC-26-CA-007803",
+  "lender_type": "note_buyer",
+  "borrower": "Casablanca Bayview LLC",
+  "summary": "Casablanca FL PO LLC is foreclosing a matured Arbor loan on The Wave, a 240-unit Tampa apartment complex.",
+  "why_buy": "A special-purpose plaintiff on a matured loan may entertain a sale; its owner and intentions are unknown.",
+  "red_flags": [
+   "Ground lease; separate fee owner named",
+   "2025 amended mortgage not provided",
+   "No assignment to plaintiff shown",
+   "Emergency motion and continuance request pending"
+  ],
+  "next_step": "Identify who controls the plaintiff, then ask whether the loan is for sale.",
+  "collateral_doubt": false,
+  "hash": "9173747a9d54d1d733955bac952beaf97411075d"
+ },
+ "HC-26-CA-008659": {
+  "id": "HC-26-CA-008659",
+  "lender_type": "small_balance_trust",
+  "borrower": "SKIS Holdings, LLC",
+  "summary": "U.S. Bank, trustee for a Velocity loan trust, is foreclosing on a Brandon office building at 1341 Providence Road.",
+  "why_buy": "A small-balance securitization trust might sell a defaulted loan through its servicer; willingness is unconfirmed.",
+  "red_flags": [
+   "No assignment to plaintiff provided",
+   "Many other parties named, possibly tenants",
+   "Mortgage secures all borrower obligations",
+   "Note terms not provided"
+  ],
+  "next_step": "Ask Velocity whether the 2025-5 trust will sell this loan.",
+  "collateral_doubt": false,
+  "hash": "ece155bf8d2cd2463f2166d0d2880e74105615c0"
+ },
+ "HC-26-CA-008675": {
+  "id": "HC-26-CA-008675",
+  "lender_type": "bank",
+  "borrower": "Fidelity Group LLC",
+  "summary": "Amerasia Bank is foreclosing two mortgages on a Tampa hotel, shown in county records as Motel 6 Tampa Fairgrounds.",
+  "why_buy": "The bank is also pursuing a related Fidelity company and may prefer selling over a contested hotel foreclosure.",
+  "red_flags": [
+   "Contested: motion to dismiss filed",
+   "Related Fidelity Orlando lis pendens",
+   "County water lien, January 2026",
+   "Cross-default with other Amerasia loans"
+  ],
+  "next_step": "Ask Amerasia to price both mortgages and guaranties together.",
+  "collateral_doubt": false,
+  "hash": "ee3ba64e20f069820b1948510aa796a24c0081fa"
+ },
+ "HC-26-CA-008792": {
+  "id": "HC-26-CA-008792",
+  "lender_type": "cmbs",
+  "borrower": "CIO Intellicenter, Limited Partnership",
+  "summary": "The COMM 2015-CCRE27 trust is foreclosing on a multi-story office building at 12653 Telecom Drive, Temple Terrace.",
+  "why_buy": "A CMBS trust with a judgment on an office building may sell rather than take title.",
+  "red_flags": [
+   "Judgment already entered November 2026",
+   "Assignee must reimburse borrower operating advances",
+   "Recourse claims lapse 90 days post-sale",
+   "Judgment arithmetic off by $7,700"
+  ],
+  "next_step": "Ask the special servicer about buying the judgment before sale.",
+  "collateral_doubt": false,
+  "hash": "37c1addfad048c0abb16aaf7e53dd19b299c151e"
+ },
+ "HC-26-CA-009319": {
+  "id": "HC-26-CA-009319",
+  "lender_type": "bank",
+  "borrower": "H & H Food Services LLC",
+  "summary": "City National Bank of Florida is foreclosing on unidentified property in a case against H & H Food Services.",
+  "why_buy": "A bank may prefer a sale over sorting out other claimants, but the collateral and loan are unknown.",
+  "red_flags": [
+   "No property identified",
+   "Architect firm named, possible lien",
+   "J.O. DeLotto & Sons named",
+   "City of Tampa named"
+  ],
+  "next_step": "Pull the lis pendens for the legal description and mortgage number.",
+  "collateral_doubt": true,
+  "hash": "5407aaf6212daeb8a8dfe16982125e708335ba6d"
+ },
+ "HC-26-CA-009340": {
+  "id": "HC-26-CA-009340",
+  "lender_type": "bank",
+  "borrower": "Cross Creek Ranch, Inc.",
+  "summary": "First Citizens Bank is foreclosing on two Dover farm/nursery properties of Cross Creek Ranch; county records also show a French Country Inn lien.",
+  "why_buy": "A bank facing a dissolved borrower and another bank's judgment against a McSharry may prefer a clean sale over prolonged collection.",
+  "red_flags": [
+   "Borrower described as dissolved corporation",
+   "SouthState Bank judgments against Bonnie McSharry",
+   "State revenue liens in records; State named",
+   "Unknown occupants in possession"
+  ],
+  "next_step": "Ask First Citizens special assets whether the note is for sale.",
+  "collateral_doubt": false,
+  "hash": "eccc1ae8ba6381de8b84b0bef9848c9cd646dbf5"
+ },
+ "HC-26-CA-009687": {
+  "id": "HC-26-CA-009687",
+  "lender_type": "life_company",
+  "borrower": "Tal Strategic Enterprises",
+  "summary": "Pacific Life is foreclosing in a case against Tal Strategic Enterprises and others; the collateral property is not identified.",
+  "why_buy": "No clear reason yet: neither the loan nor the collateral is shown.",
+  "red_flags": [
+   "Matched houses belong via co-defendant",
+   "Possibly residential; GoodLeap named",
+   "Several other parties named",
+   "Related parties appear in HC-26-CA-010314"
+  ],
+  "next_step": "Pull the lis pendens to identify the property and mortgage.",
+  "collateral_doubt": true,
+  "hash": "180843a0b64394460f98a86ebc97f4fa0d86d794"
+ },
+ "HC-26-CA-009773": {
+  "id": "HC-26-CA-009773",
+  "lender_type": "bank",
+  "borrower": "Korey A. McGee",
+  "summary": "Crews Bank & Trust is foreclosing on 5608 Calhoun Road, Plant City, securing a 2025 loan to Korey McGee.",
+  "why_buy": "A bank may sell a loan that reached foreclosure within about 15 months, though nothing specifically signals willingness.",
+  "red_flags": [
+   "Trust dated May 2026, after loan, named",
+   "No county property match",
+   "Lien position unknown",
+   "Deposition and discovery filings on docket"
+  ],
+  "next_step": "Pull the amended complaint and deed history for the Calhoun Road parcel.",
+  "collateral_doubt": false,
+  "hash": "bd03f138684fbe122b6e41bd24fdeb1451660141"
+ },
+ "HC-26-CA-009888": {
+  "id": "HC-26-CA-009888",
+  "lender_type": "small_balance_trust",
+  "borrower": "Save On Construction, LLC",
+  "summary": "A Velocity securitization trust is foreclosing on 19510 Holly Lane, Lutz, owned or formerly owned by Save On Construction.",
+  "why_buy": "The servicer may sell a defaulted loan if trust rules allow; nothing in the data shows it wants to.",
+  "red_flags": [
+   "Family trust and beneficiaries named",
+   "March 2026 $10 deed involving Rengifo trust",
+   "No assignment to plaintiff among documents",
+   "Lis pendens names wrong county"
+  ],
+  "next_step": "Run title on Holly Lane to confirm current owner and assignment chain.",
+  "collateral_doubt": false,
+  "hash": "4af51839f9cd2d2718c76dbd10833e7e604ab212"
+ },
+ "HC-26-CA-010066": {
+  "id": "HC-26-CA-010066",
+  "lender_type": "small_balance_trust",
+  "borrower": "Tru Capital Group LLC",
+  "summary": "Champs Trust 2025-2 is foreclosing on a Tampa house at 2908 W Alline Ave owned by Tru Capital Group.",
+  "why_buy": "Trust may sell an early default; assessor value is about equal to the original loan, leaving little apparent cushion.",
+  "red_flags": [
+   "House, not commercial property",
+   "Sunshine Investors Fund mortgage; named defendant",
+   "Assigned to plaintiff August 2026",
+   "July 2026 Ternus mortgage; confirm which property"
+  ],
+  "next_step": "Run title to rank the Sunshine and Ternus mortgages.",
+  "collateral_doubt": false,
+  "hash": "e5ecf4487e96461ca5c765603983944f410dc32f"
+ },
+ "HC-26-CA-010314": {
+  "id": "HC-26-CA-010314",
+  "lender_type": "debt_fund",
+  "borrower": "Tal Strategic Enterpriese LLC",
+  "summary": "Center Street Lending is foreclosing in a case against Tal Strategic and others; the collateral property is not identified.",
+  "why_buy": "Business-purpose lenders may sell defaulted loans to recycle capital, especially with many parties to litigate against.",
+  "red_flags": [
+   "Matched properties likely not collateral",
+   "Many entities named, including an IRA custodian",
+   "Unknown tenant named",
+   "Related parties appear in HC-26-CA-009687"
+  ],
+  "next_step": "Pull the lis pendens to identify the collateral before contacting Center Street.",
+  "collateral_doubt": true,
+  "hash": "e3c0c9b1b17f4ae2c155cbb42f71b9338683dcd2"
+ },
+ "HC-26-CA-010581": {
+  "id": "HC-26-CA-010581",
+  "lender_type": "seller",
+  "borrower": "JFC Landscaping & Sod LLC",
+  "summary": "Buffalo & Orient LLC is foreclosing on JFC Landscaping & Sod, possibly over an open storage site at 3809 Orient Road, Tampa.",
+  "why_buy": "Possibly a seller-financer who would take cash rather than litigate, but nothing recorded confirms the relationship or any willingness to sell.",
+  "red_flags": [
+   "Property matched only by service address",
+   "No recorded mortgage retrieved",
+   "Seller-lender type inferred from name"
+  ],
+  "next_step": "Pull the complaint and mortgage to confirm the collateral and lender relationship.",
+  "collateral_doubt": true,
+  "hash": "b5c7114dc60947025ea2f68ee2c29fbeb739cd5b"
+ },
+ "HC-26-CA-010613": {
+  "id": "HC-26-CA-010613",
+  "lender_type": "private",
+  "borrower": "Adina Josic and Daniel Josic",
+  "summary": "Devnet Trinkle is foreclosing a mortgage against Adina and Daniel Josic; the property is not identified.",
+  "why_buy": "An individual lender may prefer a cash exit to carrying a foreclosure, though nothing shows willingness to sell.",
+  "red_flags": [
+   "No property identified",
+   "No recorded mortgage retrieved",
+   "Individual borrowers, possibly a house"
+  ],
+  "next_step": "Pull the complaint and lis pendens to identify the property.",
+  "collateral_doubt": true,
+  "hash": "fbe1de6f21744aa7aaf9e240d35624f19b9cf327"
+ },
+ "HC-26-CA-010664": {
+  "id": "HC-26-CA-010664",
+  "lender_type": "private",
+  "borrower": "Lester Buenos (The Shed Guy LLC also named)",
+  "summary": "CAGG Holdings is foreclosing against Lester Buenos and The Shed Guy LLC; the property is not identified.",
+  "why_buy": "A private holder facing a filed answer may accept a buyout to avoid litigation.",
+  "red_flags": [
+   "Answer filed",
+   "City of Tampa named",
+   "Tenant in possession named",
+   "No property identified"
+  ],
+  "next_step": "Read the answer and lis pendens for defenses and the property address.",
+  "collateral_doubt": true,
+  "hash": "48a83c73d1302927240c1d0a88ee0a386efb20ff"
+ },
+ "HC-26-CA-010954": {
+  "id": "HC-26-CA-010954",
+  "lender_type": "note_buyer",
+  "borrower": "Christopher T. Jones and Melissa Davis",
+  "summary": "MCLP Asset Company is foreclosing on 1902 N Cross St, Plant City, against Christopher Jones and Melissa Davis.",
+  "why_buy": "Plaintiff appears to hold an acquired loan and may trade it again, but nothing shows it is for sale.",
+  "red_flags": [
+   "Likely a house, not commercial",
+   "2025 loan modification not provided",
+   "No assignment to MCLP provided",
+   "Possible tenants named"
+  ],
+  "next_step": "Confirm property use and occupancy before contacting MCLP.",
+  "collateral_doubt": false,
+  "hash": "a2772741adf95549440850137946a9d207661373"
+ },
+ "HC-26-CA-010991": {
+  "id": "HC-26-CA-010991",
+  "lender_type": "small_balance_trust",
+  "borrower": "Gloria Walters",
+  "summary": "U.S. Bank, as trustee for PRPM 2024-NQM1 Trust, is foreclosing on 3202 East Jean Street, Tampa.",
+  "why_buy": "No clear reason; a securitization trust may sell defaulted loans only if its governing documents permit.",
+  "red_flags": [
+   "1-4 family residential, not commercial",
+   "No assignment to plaintiff among documents",
+   "Interest-only loan",
+   "Possible tenants named"
+  ],
+  "next_step": "Identify the servicer and ask whether trust loans can be sold.",
+  "collateral_doubt": false,
+  "hash": "eda72836935e91c3eb2af871fdb9e07204787114"
+ },
+ "HC-26-CA-011091": {
+  "id": "HC-26-CA-011091",
+  "lender_type": "house_lender",
+  "borrower": "Laura Monica Selleri (Matteo Selleri also named)",
+  "summary": "Rocket Mortgage is foreclosing against Laura and Matteo Selleri, apparently on a home in a homeowners' association.",
+  "why_buy": "No good reason shown: this looks like an ordinary home mortgage, and nothing suggests Rocket would sell it.",
+  "red_flags": [
+   "Likely a house; HOA named",
+   "Contested answer filed",
+   "Five satisfactions recorded 2026-12-17",
+   "No property identified"
+  ],
+  "next_step": "Check whether the recorded satisfactions mean this loan was paid off.",
+  "collateral_doubt": true,
+  "hash": "67f3ad2a3ac8a0a14e0e64d73d5be159eccbee83"
+ },
+ "HC-26-CA-011172": {
+  "id": "HC-26-CA-011172",
+  "lender_type": "note_buyer",
+  "borrower": "8605 N 14th St LLC",
+  "summary": "Tryon Street Acquisition Trust is foreclosing on a small Tampa house at 8605 N 14th Street.",
+  "why_buy": "An apparent loan buyer may take a discount; assessor value is about half the original loan.",
+  "red_flags": [
+   "730 sq ft house, not commercial",
+   "Assessor value far below original loan",
+   "Jasmin Flores and tenants named",
+   "Assignment recorded August 2026"
+  ],
+  "next_step": "Inspect the house and get a value opinion before bidding on the note.",
+  "collateral_doubt": false,
+  "hash": "4ab3fccbfceeda516dd3426eb5012df8b52155a5"
+ },
+ "HC-26-CA-011428": {
+  "id": "HC-26-CA-011428",
+  "lender_type": "debt_fund",
+  "borrower": "Allister EP LLC (and related Allister entities)",
+  "summary": "VMC Master Finance 3 is foreclosing on a 384-unit apartment complex at 4939 E Busch Blvd, Tampa.",
+  "why_buy": "A debt lender facing contractor liens and code issues may prefer selling the loan to taking over 384 units.",
+  "red_flags": [
+   "Multiple contractor liens; City of Tampa named",
+   "December 2026 satisfaction recorded; verify instrument",
+   "No assignment from original VMC lender provided",
+   "2025 modification with VPD Lender 3"
+  ],
+  "next_step": "Ask VMC's asset manager whether the note is being marketed.",
+  "collateral_doubt": false,
+  "hash": "979b7fa29c61eb56a617640f6a6501c503a10123"
+ },
+ "HC-26-CA-011508": {
+  "id": "HC-26-CA-011508",
+  "lender_type": "small_balance_trust",
+  "borrower": "SM Builders, LLC",
+  "summary": "A Velocity securitization trust is foreclosing two 2026 loans on Units 1 and 2 at 7004 S Mascotte Street, Tampa.",
+  "why_buy": "Both loans defaulted within months; the trust may prefer a sale, especially if the units are unfinished.",
+  "red_flags": [
+   "Assessor shows vacant land at 7004 Mascotte",
+   "Sparkman St match is not listed collateral",
+   "City of Tampa judgment in records",
+   "Related 5410 Bayshore faces separate foreclosure"
+  ],
+  "next_step": "Visit 7004 S Mascotte to check whether both units are built.",
+  "collateral_doubt": false,
+  "hash": "b127e1b9b5f851f490341d929414a5e6ae361ba9"
+ },
+ "HC-26-CA-011549": {
+  "id": "HC-26-CA-011549",
+  "lender_type": "private",
+  "borrower": "Gregorio Diaz",
+  "summary": "Worldwide Lenders Inc is foreclosing against Gregorio Diaz; the data suggests a golf community property, not yet identified.",
+  "why_buy": "A private lender may sell for quick cash, but nothing in the data shows it wants to.",
+  "red_flags": [
+   "Likely a house; community association named",
+   "Florida Department of Revenue named",
+   "Tenants named",
+   "No property identified"
+  ],
+  "next_step": "Pull the lis pendens and mortgage to identify the property.",
+  "collateral_doubt": true,
+  "hash": "a9c6ae11ddd9a275c463b50269599fc4945131ca"
+ },
+ "HC-26-CA-011808": {
+  "id": "HC-26-CA-011808",
+  "lender_type": "private",
+  "borrower": "Danva-Infante Ventures, LLC",
+  "summary": "Private lender Nestor Mariano Imperiale LLC is foreclosing on multiple Pinecrest Villa lots in Tampa owned by Danva-Infante interests.",
+  "why_buy": "The $1,000,000 interest-only loan matured August 2026; a private lender may prefer cash over finishing litigation.",
+  "red_flags": [
+   "Matched houses may not be collateral",
+   "Lender holds a deed in lieu",
+   "HOA, Norge Truck, Utility Group named",
+   "Possible lot-number typo in legal description"
+  ],
+  "next_step": "Map the legal description to parcel numbers, confirming ownership and deed status.",
+  "collateral_doubt": true,
+  "hash": "bc6f323fe3c3b90f74eb819735f3a450759f3ed0"
+ },
+ "HC-26-CA-011979": {
+  "id": "HC-26-CA-011979",
+  "lender_type": "debt_fund",
+  "borrower": "942 E 11th Inc.",
+  "summary": "Pineywoods' credit fund is foreclosing on two vacant-assessed Tampa lots at 942 E 11th Ave owned by 942 E 11th Inc.",
+  "why_buy": "New contractor liens may encourage the fund to sell and recycle capital rather than take over the lots.",
+  "red_flags": [
+   "December 2026 Guinns and Ferguson liens",
+   "Assignment involving Florida Longhorn LLC",
+   "Drawn amount on credit line unknown",
+   "2024 Loanspark mortgage; confirm it is cleared"
+  ],
+  "next_step": "Confirm who holds the mortgage now, including any Florida Longhorn interest.",
+  "collateral_doubt": false,
+  "hash": "4a40526e3aeb75e264074c7a5a0353ac919bf2f4"
+ },
+ "HC-26-CA-011981": {
+  "id": "HC-26-CA-011981",
+  "lender_type": "debt_fund",
+  "borrower": "711 SE 10th Ave LLC",
+  "summary": "Pineywoods Capital is foreclosing on vacant land in Ruskin and a second Tampa parcel tied to 2203 E 17th Ave LLC.",
+  "why_buy": "Pineywoods may sell this with its 942 E 11th loan; Pavan Pediredla is a defendant in both cases.",
+  "red_flags": [
+   "Second parcel's mortgage not provided",
+   "2203 E 17th has City judgments",
+   "Bay Area Lending lis pendens on affiliate",
+   "Matched property covers only one parcel"
+  ],
+  "next_step": "Ask Pineywoods to quote both Pediredla-related cases as a package.",
+  "collateral_doubt": false,
+  "hash": "89e8ee944e52789f71061056efe4de6cf712ab58"
+ },
+ "HC-26-CA-012000": {
+  "id": "HC-26-CA-012000",
+  "lender_type": "small_balance_trust",
+  "borrower": "Terravest Equity Group LLC",
+  "summary": "Treaty Oak Mortgage Trust's trustee is foreclosing on a four-unit property at 2328 W Saint John Street, Tampa.",
+  "why_buy": "An early default with assessor value well below the original loan may make the trust accept a discount.",
+  "red_flags": [
+   "Only 2328 Saint John is listed collateral",
+   "Assessor value far below original loan",
+   "No assignment to plaintiff among documents",
+   "Arbitration clause and prepayment premium"
+  ],
+  "next_step": "Get a rent roll and value opinion, then contact the servicer.",
+  "collateral_doubt": false,
+  "hash": "e1c777b349f3c7c9ad7110372a65b7d38f82637e"
+ },
+ "HC-26-CA-012065": {
+  "id": "HC-26-CA-012065",
+  "lender_type": "note_buyer",
+  "borrower": "Sonyen Interglobe, Inc.",
+  "summary": "Batah Properties is foreclosing on Sonyen Interglobe's vacant commercial lots on Margaret Street in Brandon.",
+  "why_buy": "Batah is not an original lender, so apparently acquired the loan; as a private holder it could sell quickly, though nothing shows willingness.",
+  "red_flags": [
+   "No assignment to Batah found",
+   "Unclear whether $445,000 or $182,000 loan foreclosed",
+   "County, code enforcement and lawn lienholder named",
+   "Only four of seven mortgaged addresses matched"
+  ],
+  "next_step": "Pull complaint to confirm Batah's assignment and which mortgage is foreclosed.",
+  "collateral_doubt": false,
+  "hash": "92496b5e0f6377295dfb174f002c0528234b4c1d"
+ },
+ "HC-26-CA-012081": {
+  "id": "HC-26-CA-012081",
+  "lender_type": "note_buyer",
+  "borrower": "Ventura General Contracting Group LLC",
+  "summary": "Treaty Oak trust is foreclosing a 2025 first mortgage, originally $445,500, on a Tampa house with two units.",
+  "why_buy": "The trust took assignment weeks before suing on a young loan, so it may prefer a quick exit to finishing the case.",
+  "red_flags": [
+   "House, not commercial property",
+   "Original loan exceeds assessor value",
+   "Related Ventura company: lis pendens, judgments",
+   "Note has arbitration and mediation provisions"
+  ],
+  "next_step": "Ask Treaty Oak's foreclosure counsel whether the trust will sell the note.",
+  "collateral_doubt": false,
+  "hash": "89e6537689122324cfeac755b38b06441195e48e"
+ },
+ "HC-26-CA-012142": {
+  "id": "HC-26-CA-012142",
+  "lender_type": "life_company",
+  "borrower": "CBC Legacy Holdings LLC",
+  "summary": "Athene is foreclosing a 2024 loan, originally $533,100, on a Tampa fourplex at 4511 W McElroy.",
+  "why_buy": "Athene took assignment a month before suing; a sale is possible, especially paired with the neighboring 4513 loan, but nothing shows willingness.",
+  "red_flags": [
+   "Original loan well above assessor value",
+   "Cresswell also tied to 4513 McElroy foreclosure",
+   "Assigned to Athene 2026-10-12",
+   "Unknown tenant named"
+  ],
+  "next_step": "Ask Athene's counsel about a note sale; review alongside HC-26-CA-013400.",
+  "collateral_doubt": false,
+  "hash": "80ace50d19e26d4e5b39c4c84da1ff65f4226118"
+ },
+ "HC-26-CA-012186": {
+  "id": "HC-26-CA-012186",
+  "lender_type": "small_balance_trust",
+  "borrower": "ATB Properties LLC",
+  "summary": "Velocity 2023-3 securitization trust is foreclosing a 2023 first mortgage, originally $337,500, on 2005 Russell Drive, Tampa.",
+  "why_buy": "No specific sign it will sell; a securitized trust can sometimes release defaulted loans through its servicer.",
+  "red_flags": [
+   "Matched house is not the collateral",
+   "Borrower described as dissolved",
+   "Good Leap, Amex, City of Tampa named",
+   "Amex judgment against Arroyo in 2026"
+  ],
+  "next_step": "Pull 2005 Russell Drive records and value, then contact Velocity's servicing team.",
+  "collateral_doubt": true,
+  "hash": "351fcc24076e196479cab1d69ae64699ae5d24f7"
+ },
+ "HC-26-CA-012269": {
+  "id": "HC-26-CA-012269",
+  "lender_type": "small_balance_trust",
+  "borrower": "The Nevaeh Consortium LLC",
+  "summary": "EFMT 2026-NQM7 trust is foreclosing a Hometown Equity mortgage on Causeway Manor lots owned by The Nevaeh Consortium.",
+  "why_buy": "Weak: a 2026 securitization trust has no visible reason to sell, and sale limits may apply.",
+  "red_flags": [
+   "Neither matched house confirmed as collateral",
+   "Loan terms not in documents",
+   "Motion to stay on docket",
+   "Holloway faces Pacific Asset Holding lis pendens"
+  ],
+  "next_step": "Pull mortgage 2025393817 and identify the Causeway Manor street address.",
+  "collateral_doubt": true,
+  "hash": "f06fd1a3d164bc4dbfd6d031f4b17ae9f3e98512"
+ },
+ "HC-26-CA-012303": {
+  "id": "HC-26-CA-012303",
+  "lender_type": "house_lender",
+  "borrower": "Jose Rivera Jr and Maria Campana",
+  "summary": "United Wholesale Mortgage is foreclosing a 2025 VA home loan, originally $331,951, on a Sun City Center house.",
+  "why_buy": "There isn't one: this is a VA-backed consumer home loan, unlikely to be sold to an investor.",
+  "red_flags": [
+   "VA home loan, not commercial",
+   "Individual borrowers, likely homeowners",
+   "Capital One, Progressive, Cervantes also named",
+   "No assignment to plaintiff in documents"
+  ],
+  "next_step": "Drop from the pipeline.",
+  "collateral_doubt": false,
+  "hash": "3b87c26e0c3b1bd1558b0246f519f9433b080ff8"
+ },
+ "HC-26-CA-012756": {
+  "id": "HC-26-CA-012756",
+  "lender_type": "private",
+  "borrower": "IFS4HH LLC",
+  "summary": "Royal Holdings Group, a private lender, is foreclosing a 2025 interest-only loan, originally $300,000, on a Tampa house.",
+  "why_buy": "A private originating lender may prefer cash now over carrying a contested or slow foreclosure.",
+  "red_flags": [
+   "House; Reisinger may occupy it",
+   "Two Hunter's Green associations named",
+   "Lis pendens legal differs from mortgage",
+   "Reisinger deeded for $10 at closing"
+  ],
+  "next_step": "Reconcile the legal descriptions, then call Royal Holdings about buying the note.",
+  "collateral_doubt": false,
+  "hash": "433af0487475d20e11a96299ead7f46da22b4feb"
+ },
+ "HC-26-CA-012998": {
+  "id": "HC-26-CA-012998",
+  "lender_type": "small_balance_trust",
+  "borrower": "Miranda Landa Services, LLC",
+  "summary": "A Citibank-trustee Morgan Stanley mortgage trust is foreclosing on Miranda Landa Services' Tampa house loan (originally $960,000).",
+  "why_buy": "Little reason: a 2026 residential mortgage securitization rarely sells single loans; the servicer would have to approve.",
+  "red_flags": [
+   "House, not commercial property",
+   "Lis pendens and mortgage legal descriptions conflict",
+   "Original loan exceeds $892,217 assessor value",
+   "Borrower also in Velocity trust foreclosure on office"
+  ],
+  "next_step": "Order title search to reconcile Angelina Pines and Patbur legal descriptions.",
+  "collateral_doubt": true,
+  "hash": "e0cf6a6b65b74923f111c5a905fc7c0111041b61"
+ },
+ "HC-26-CA-013400": {
+  "id": "HC-26-CA-013400",
+  "lender_type": "house_lender",
+  "borrower": "MBC Legacy Holdings LLC",
+  "summary": "Rocket Mortgage is foreclosing a 2025 loan, originally $601,250, on a Tampa fourplex at 4513 W McElroy.",
+  "why_buy": "Weak: Rocket may only be servicing; the actual investor would have to approve any sale.",
+  "red_flags": [
+   "Original loan far above assessor value",
+   "Cresswell also in neighboring Athene foreclosure",
+   "Mortgage re-recorded to add borrower signature",
+   "No assignment to Rocket in documents"
+  ],
+  "next_step": "Ask Rocket's counsel who owns the loan and whether it sells.",
+  "collateral_doubt": false,
+  "hash": "96eb64ee129cb3512666213bef6f99576a82c13c"
+ },
+ "HC-26-CA-013421": {
+  "id": "HC-26-CA-013421",
+  "lender_type": "note_buyer",
+  "borrower": "Sawyer Rentals LLC",
+  "summary": "U.S. Bank, as trustee, is foreclosing a 2021 CoreVest blanket loan, originally $4,008,000, on Tampa-area rentals including 14 apartments.",
+  "why_buy": "The trust appears to have acquired the loan in 2026 and may sell the whole portfolio position at the right price.",
+  "red_flags": [
+   "Condo association named in county index",
+   "Some scheduled properties already released",
+   "7505 Winchester not among listed collateral",
+   "Related Chopin Rentals has multiple judgments"
+  ],
+  "next_step": "Schedule collateral from the complaint, value it, then approach plaintiff's counsel.",
+  "collateral_doubt": false,
+  "hash": "5010c4229565ef176626e715cad49d62baf9be60"
+ },
+ "TX-FRCL-2026-8694": {
+  "id": "TX-FRCL-2026-8694",
+  "lender_type": "private",
+  "borrower": "Panthers Petroleum III LLC",
+  "summary": "Two Masheyaee LLCs are foreclosing a $2.15M original loan on a Houston commercial building at 1621 Collingsworth Street.",
+  "why_buy": "A private lender that modified this loan in mid-2026 and is now foreclosing may prefer cash to owning the property.",
+  "red_flags": [
+   "Original loan over twice assessor value",
+   "State of Texas lien, October 2025",
+   "July 2025 Teamwise deed of trust",
+   "Petroleum borrower: check environmental condition"
+  ],
+  "next_step": "Call the Masheyaee lender contact; ask for payoff, note price and other collateral.",
+  "collateral_doubt": false,
+  "hash": "6109e70893e0dfa6bf1d09c4997d9e4622868405"
+ },
+ "TX-FRCL-2026-8972": {
+  "id": "TX-FRCL-2026-8972",
+  "lender_type": "note_buyer",
+  "borrower": "Karam WG 610 LLC",
+  "summary": "Lakeland West, which took assignment from a credit union, is foreclosing on a 32,380 sq ft commercial building at 7903 S Loop East.",
+  "why_buy": "Lakeland West acquired this loan in December 2025, so it trades notes and might resell at a markup, though it may want the property.",
+  "red_flags": [
+   "Taxcore tax-lien loans, 2025 and 2026",
+   "Original loan above assessor value",
+   "2025 deeds of trust with JMK entities",
+   "Long history of repeat borrowing"
+  ],
+  "next_step": "Call Lakeland West for a note price and Taxcore payoff status.",
+  "collateral_doubt": false,
+  "hash": "72f140aab780b4a7dfe2ec5eee246b8f38f34e7c"
+ },
+ "TX-FRCL-2026-8976": {
+  "id": "TX-FRCL-2026-8976",
+  "lender_type": "small_balance_trust",
+  "borrower": "Bogan Garage LLC",
+  "summary": "A Velocity loan trust is foreclosing a $180,000 original loan on a small commercial building at 8701 Manus Street.",
+  "why_buy": "Weak: a securitized small-balance loan may be hard to buy individually, though Velocity, as servicer, can say whether it sells.",
+  "red_flags": [
+   "County owner differs from borrower",
+   "Original loan near assessor value",
+   "Trust may sell in parcels or part"
+  ],
+  "next_step": "Call Velocity; ask whether the trust will sell this loan.",
+  "collateral_doubt": false,
+  "hash": "d53e1d0a09505c4206199358529a65343d017f01"
+ },
+ "TX-FRCL-2026-9027": {
+  "id": "TX-FRCL-2026-9027",
+  "lender_type": "bank",
+  "borrower": "CCI-MBM XVI, LP",
+  "summary": "Bank of America is foreclosing a $40.4M original loan on a leasehold in an 835,465 sq ft building at 1900 West Loop South.",
+  "why_buy": "A bank may prefer selling the loan to taking title to a large leasehold building with ground-lease obligations.",
+  "red_flags": [
+   "Leasehold under ground leases, not land",
+   "Assessor value may not reflect leasehold",
+   "Improvements title ends with leases",
+   "Unified real and personal property sale"
+  ],
+  "next_step": "Call Bank of America's contact; request note sale terms and ground leases.",
+  "collateral_doubt": false,
+  "hash": "3150fc8bf89acdd3a61b8a6f8d57a5a92a5eaf3f"
+ },
+ "TX-FRCL-2026-9168": {
+  "id": "TX-FRCL-2026-9168",
+  "lender_type": "cmbs",
+  "borrower": "Champion Forest Property Holdings II LLC",
+  "summary": "A Freddie Mac-style securitization trustee is foreclosing a $17.1M original loan on apartments, apparently the 198-unit Champion Forest Drive property.",
+  "why_buy": "The original loan exceeds assessor value, and the special servicer may take a cash note sale over owning apartments.",
+  "red_flags": [
+   "Original loan above assessor value",
+   "Notice data gives no property address",
+   "Existing leases survive the sale"
+  ],
+  "next_step": "Call CWCapital; confirm collateral address and whether the note can be bought.",
+  "collateral_doubt": false,
+  "hash": "90275ba78454610190f90efca378efaa9b767e6b"
+ },
+ "TX-FRCL-2026-9169": {
+  "id": "TX-FRCL-2026-9169",
+  "lender_type": "cmbs",
+  "borrower": "Falls of Wilcrest, LP",
+  "summary": "A securitization trustee is foreclosing a $21.7M original loan on apartments, apparently the borrower's 364-unit property on South Drive.",
+  "why_buy": "Weak to moderate: a servicer might sell, but assessor value well above the original loan suggests payoff or competitive bidding.",
+  "red_flags": [
+   "Later November 2025 deed of trust",
+   "Notice data gives no property address",
+   "Deed of trust number cut off"
+  ],
+  "next_step": "Call KeyBank; ask about note sale and verify the 2025 deed of trust.",
+  "collateral_doubt": false,
+  "hash": "ec7387549267bc43f083457666a3a576c0204097"
+ },
+ "TX-FRCL-2026-9221": {
+  "id": "TX-FRCL-2026-9221",
+  "lender_type": "cmbs",
+  "borrower": "Westway Property Holdings II LLC",
+  "summary": "A securitization trustee is foreclosing a $29.6M original loan on Heather Apartments, an 11.8-acre Houston property.",
+  "why_buy": "The loan is with a special servicer, CWCapital, which may consider a note sale instead of taking the apartments.",
+  "red_flags": [
+   "No county property matched",
+   "No unit count or assessor value",
+   "Set-aside sale only returns funds paid"
+  ],
+  "next_step": "Call CWCapital for note sale interest, rent roll and property address.",
+  "collateral_doubt": true,
+  "hash": "da56c6c1918c42b1d1de4c9890384b8615d74134"
+ },
+ "TX-FRCL-2026-9253": {
+  "id": "TX-FRCL-2026-9253",
+  "lender_type": "cmbs",
+  "borrower": "LSC Solano, LLC",
+  "summary": "A securitization trustee is foreclosing a $19.05M original loan against three entities, apparently on 262 apartment units on NASA Road, Webster.",
+  "why_buy": "Original loan roughly equals assessor value, so the special servicer may accept a note sale rather than take title.",
+  "red_flags": [
+   "Three borrower-side entities named",
+   "Notice data gives no property address",
+   "Existing leases survive the sale"
+  ],
+  "next_step": "Call CWCapital; ask about note sale and confirm the collateral address.",
+  "collateral_doubt": false,
+  "hash": "da52ba2186ccb200a2f2957b0ca6438b606ded69"
+ },
+ "TX-FRCL-2026-9281": {
+  "id": "TX-FRCL-2026-9281",
+  "lender_type": "bank",
+  "borrower": "Big Brass, LLC",
+  "summary": "Capital Bank is foreclosing a $680,000 original loan on a commercial building at 106 East San Augustine Street, Deer Park.",
+  "why_buy": "A bank with a small loan above assessor value may prefer a quick note sale to owning the building.",
+  "red_flags": [
+   "Stated acreage conflicts with square footage",
+   "Principal wording garbled in notice",
+   "Original loan above assessor value"
+  ],
+  "next_step": "Call Capital Bank about a note sale; verify the legal description.",
+  "collateral_doubt": false,
+  "hash": "40963d09f633868526b5f7aa006f7e9e5552ded7"
+ },
+ "TX-FRCL-2026-9302": {
+  "id": "TX-FRCL-2026-9302",
+  "lender_type": "bank",
+  "borrower": "NAP Properties II, LLC",
+  "summary": "Moody National Bank is foreclosing a $1.24M original loan on what appears to be a Holiday Inn Express on North Main.",
+  "why_buy": "A bank might sell this smaller loan, but the much higher assessor value makes payoff before auction plausible.",
+  "red_flags": [
+   "2018 Moody deeds of trust may be senior",
+   "Tax-lien loans in 2022, 2025, 2026",
+   "Black Swan Steel lis pendens, 2026",
+   "Notice gives no street address"
+  ],
+  "next_step": "Call Moody National Bank; confirm lien position and ask note price.",
+  "collateral_doubt": false,
+  "hash": "0aeddbda8c41a75eb0f544aa738380ddf66e09ae"
+ },
+ "TX-FRCL-2026-9305": {
+  "id": "TX-FRCL-2026-9305",
+  "lender_type": "private",
+  "borrower": "Haulgistics LLC",
+  "summary": "DWWII Properties is foreclosing a $1.025M original balloon loan on two commercial buildings at 6913 and 6917 Cullen.",
+  "why_buy": "A private lender holding a 2025 balloon loan may prefer cash now to taking and managing two older buildings.",
+  "red_flags": [
+   "Later deed of trust to Beverleigh Clay",
+   "Original loan near combined assessor value",
+   "Sale subject to prior liens",
+   "Mary J. Mitchell guaranteed the note"
+  ],
+  "next_step": "Call DWWII; ask note price and whether the guaranty transfers.",
+  "collateral_doubt": false,
+  "hash": "f8e6779d2d107f2d91a3e87e0ed5a855d03a9811"
+ },
+ "TX-FRCL-2026-9315": {
+  "id": "TX-FRCL-2026-9315",
+  "lender_type": "debt_fund",
+  "borrower": "1905 Crawford LLC",
+  "summary": "Crown Capital Income Fund is foreclosing a $3M original loan made in October 2025 on 1905 Crawford Street, Houston.",
+  "why_buy": "A fund facing an early default may sell to recycle capital, though it may also have lent expecting to own.",
+  "red_flags": [
+   "Matched address is St Joseph Parkway",
+   "Current loan holder not clearly stated",
+   "Easement with HSA St. Joseph",
+   "Original loan near assessor value"
+  ],
+  "next_step": "Call Crown Capital; confirm holder, collateral parcel and note price.",
+  "collateral_doubt": true,
+  "hash": "6549dbac2acff1b3cc6e0e17c7bfeb6f142460c8"
+ },
+ "TX-FRCL-2026-9333": {
+  "id": "TX-FRCL-2026-9333",
+  "lender_type": "private",
+  "borrower": "Rogelio Barrera Soto",
+  "summary": "GL&L Holdings is foreclosing an $875,000 original loan to Rogelio Barrera Soto and Antonia Carranza Soto on 11540-11542 Trickey Road.",
+  "why_buy": "A private lender that already extended this loan may take a cash offer rather than own the property.",
+  "red_flags": [
+   "Original loan far above matched value",
+   "11542 Trickey not matched or valued",
+   "Individuals named, not a company",
+   "Loan previously modified and extended"
+  ],
+  "next_step": "Call GL&L; ask note price and value of both parcels.",
+  "collateral_doubt": false,
+  "hash": "b7c1932ac7ee92584d4f4fc9d52340affdf8d173"
+ },
+ "TX-FRCL-2026-9339": {
+  "id": "TX-FRCL-2026-9339",
+  "lender_type": "note_buyer",
+  "borrower": "Sun Collective SRI, LL",
+  "summary": "601 West Main, apparently holding a RoseRock Capital loan, is foreclosing on a four-unit building at 201 Eastwood Street.",
+  "why_buy": "Weak to moderate: a later holder might resell for a profit, but it may have acquired the loan to get the property.",
+  "red_flags": [
+   "No assignment from RoseRock shown",
+   "Restated amount above assessor value",
+   "Fourplex, residential-scale collateral",
+   "Borrower name appears truncated"
+  ],
+  "next_step": "Call 601 West Main; confirm loan ownership and ask note price.",
+  "collateral_doubt": false,
+  "hash": "97440ee17427577bb33823af76ad6cb91d6f121a"
+ },
+ "TX-FRCL-2026-9382": {
+  "id": "TX-FRCL-2026-9382",
+  "lender_type": "bank",
+  "borrower": "Gala at MacGregor, LP",
+  "summary": "Citibank is foreclosing on a multifamily construction loan, apparently secured by an 85-unit Houston apartment property built in 2022.",
+  "why_buy": "The notice provides for assignment before the sale, so Citibank may entertain a buyer for this construction loan.",
+  "red_flags": [
+   "City of Houston agreements recorded",
+   "Original $15.25M vs $6.4M assessed",
+   "Valid restrictions or subordination need title review",
+   "Matched by borrower name only"
+  ],
+  "next_step": "Call Citibank's notice contact about buying the note; review City agreements.",
+  "collateral_doubt": false,
+  "hash": "00a5ec4bfe85ae28024f07123b1e5baa4179e1b1"
+ },
+ "TX-FRCL-2026-9396": {
+  "id": "TX-FRCL-2026-9396",
+  "lender_type": "bank",
+  "borrower": "Immanuel Group, LLC",
+  "summary": "Texas Advantage Community Bank is foreclosing on a 3.748-acre Baytown tract fronting Highway 146, matched to a commercial building.",
+  "why_buy": "A 2018 community bank loan with later tax-lien borrowing on record; the bank may prefer a payoff to owning the property.",
+  "red_flags": [
+   "Taxcore tax-lien loans 2025, 2026",
+   "Joseph Jain lien-related filings",
+   "2021 deed of trust to Michael Hoskins",
+   "Scanned legal description missing text"
+  ],
+  "next_step": "Call the bank's contact for payoff, note price and tax-lien status.",
+  "collateral_doubt": false,
+  "hash": "ba1ef012a79a6fec6c2169aa36b26d2adbf9fa0a"
+ },
+ "TX-FRCL-2026-9397": {
+  "id": "TX-FRCL-2026-9397",
+  "lender_type": "bank",
+  "borrower": "Premier Wash LLC",
+  "summary": "Texas Advantage Community Bank is foreclosing on a 1.15-acre FM 529 tract in Houston with a 2024 commercial building.",
+  "why_buy": "A community bank facing a $5M original loan against a $2.5M assessed property may accept a discounted note sale.",
+  "red_flags": [
+   "Original loan double assessed value",
+   "Deed of trust and note dates conflict",
+   "2024 affidavit by Steve Wier Inc",
+   "Sale date garbled in scan"
+  ],
+  "next_step": "Call the bank's contact; confirm sale date and ask about a note sale.",
+  "collateral_doubt": false,
+  "hash": "778b4a75b1e864210c77b79b1d4101a298d21377"
+ },
+ "TX-FRCL-2026-9398": {
+  "id": "TX-FRCL-2026-9398",
+  "lender_type": "small_balance_trust",
+  "borrower": "Jared Cody Jackson",
+  "summary": "A Velocity securitization trust is foreclosing on a commercial building and personal property at 4949 Gulf Freeway, Houston.",
+  "why_buy": "Little clear reason: securitization trusts have limited flexibility, though a July 2025 loan already in default may draw a servicer's interest.",
+  "red_flags": [
+   "Early default on 2025 loan",
+   "Original $1.23M vs $1.05M assessed",
+   "Sign parcel excluded from sale",
+   "Held by securitization trust"
+  ],
+  "next_step": "Call PHH/Onity and ask whether the trust permits a note sale.",
+  "collateral_doubt": false,
+  "hash": "0b2a2a16d6352131e575cc71ef05b4045c0b1a14"
+ },
+ "TX-FRCL-2026-9404": {
+  "id": "TX-FRCL-2026-9404",
+  "lender_type": "bank",
+  "borrower": "Rudraksha Hospitality LLC",
+  "summary": "Wallis Bank is foreclosing on an SBA loan to a hospitality company, matched to a 57-unit commercial property on JFK Boulevard.",
+  "why_buy": "The bank may prefer a payoff to owning a hospitality property, but SBA involvement could slow or restrict a note sale.",
+  "red_flags": [
+   "SBA note",
+   "Exhibit A incomplete in scan",
+   "2025 deed involving Tulja Bhavani LLC",
+   "Matched by borrower name only"
+  ],
+  "next_step": "Call Wallis Bank's contact; ask about SBA consent for a note sale.",
+  "collateral_doubt": false,
+  "hash": "61f3531ad099b222e4295854dcda0727f814db84"
+ },
+ "TX-FRCL-2026-9433": {
+  "id": "TX-FRCL-2026-9433",
+  "lender_type": "bank",
+  "borrower": "Lockwood Developers LLC",
+  "summary": "Enterprise Bank & Trust is foreclosing on a commercial property at Lockwood Corner, Houston, including fixtures and personal property.",
+  "why_buy": "An accelerated loan with state liens and later borrowing on record may be one the bank wants off its books.",
+  "red_flags": [
+   "State of Texas liens 2023, 2024",
+   "Later Zonum Financial deed of trust",
+   "No original loan amount given"
+  ],
+  "next_step": "Call Enterprise's notice contact for payoff amount and note price.",
+  "collateral_doubt": false,
+  "hash": "fd5d6569781b2dd8dd35e729160ed864cdc037b9"
+ },
+ "TX-FRCL-2026-9434": {
+  "id": "TX-FRCL-2026-9434",
+  "lender_type": "debt_fund",
+  "borrower": "Keener Domain, LLC",
+  "summary": "VMC Master Finance 3 is foreclosing on a matured loan against a 320-unit Houston apartment property built in 2011.",
+  "why_buy": "The loan has matured, and a debt fund may prefer selling the note for cash over taking and operating 320 units.",
+  "red_flags": [
+   "$57M maximum principal vs $50.8M assessed",
+   "Valid leases survive sale",
+   "Plaintiff differs from original VMC lender",
+   "No maturity date given"
+  ],
+  "next_step": "Call VMC's contact now to request payoff and note-sale terms.",
+  "collateral_doubt": false,
+  "hash": "70502724172efea95fa3acb8f5b275d8d8808bc3"
+ },
+ "TX-FRCL-2026-9491": {
+  "id": "TX-FRCL-2026-9491",
+  "lender_type": "private",
+  "borrower": "Premark Investments LLC",
+  "summary": "Jet Lending is foreclosing on property at 3371 Dixie Drive, Houston, assessed as vacant commercial land.",
+  "why_buy": "A private lender may sell a small loan quickly, especially packaged with its other Premark loan on Dixie Drive.",
+  "red_flags": [
+   "Original $280K vs $175K assessed",
+   "Multiple Home Tax Solutions tax-lien filings",
+   "Several other lenders against borrower",
+   "September 2026 deed with TVD 104"
+  ],
+  "next_step": "Call Jet Lending to price both Dixie notes together.",
+  "collateral_doubt": false,
+  "hash": "683bbac442c865301763ab630db2334cf9ffc4e6"
+ },
+ "TX-FRCL-2026-9493": {
+  "id": "TX-FRCL-2026-9493",
+  "lender_type": "private",
+  "borrower": "Premark Investments LLC",
+  "summary": "Jet Lending is foreclosing on a commercial building at 3368 Dixie Drive, Houston.",
+  "why_buy": "A private lender may sell for a quick exit, and assessed value is near the original loan amount.",
+  "red_flags": [
+   "Multiple Home Tax Solutions tax-lien filings",
+   "Several other lenders against borrower",
+   "September 2026 deed with TVD 104",
+   "Companion sale at 3371 Dixie"
+  ],
+  "next_step": "Call Jet Lending for payoff and a two-note price.",
+  "collateral_doubt": false,
+  "hash": "abc1541e0191187cafab97530410a31e6cea7ae4"
+ },
+ "TX-FRCL-2026-9498": {
+  "id": "TX-FRCL-2026-9498",
+  "lender_type": "note_buyer",
+  "borrower": "Irongrove LLC",
+  "summary": "SB Real Estate Holding is foreclosing two Stearns Bank-originated loans on a 0.377-acre tract at Yale and Janisch.",
+  "why_buy": "The holder, possibly a Stearns affiliate, appears set up to resolve these loans and may sell both notes.",
+  "red_flags": [
+   "$1M original loans vs $239K assessed",
+   "No building area on assessor record",
+   "First note amount scan unclear",
+   "Holder's link to Stearns unconfirmed"
+  ],
+  "next_step": "Call SB Real Estate's contact; confirm ownership of both notes and price.",
+  "collateral_doubt": false,
+  "hash": "843b5cb80f84cae4480ee6a5bde77ffaa1abbb3c"
+ },
+ "TX-FRCL-2026-9505": {
+  "id": "TX-FRCL-2026-9505",
+  "lender_type": "bank",
+  "borrower": "Extreme Group Inc.",
+  "summary": "MidFirst Bank, successor to Amerant, is foreclosing on a commercial property at 14902 North Freeway, Houston, with an access easement.",
+  "why_buy": "MidFirst inherited this loan from Amerant, so it may have less attachment to the relationship and consider selling.",
+  "red_flags": [
+   "SBA deed of trust recorded 2025",
+   "2022 Amerant deed of trust also recorded",
+   "2024 note with Mohammad Ayaz Hanif",
+   "Access tract is easement only"
+  ],
+  "next_step": "Call MidFirst's contact about a note sale and lien priority.",
+  "collateral_doubt": false,
+  "hash": "4daa6afa441f7b9fb8e2e0020e8b186b0e04861c"
+ },
+ "TX-FRCL-2026-9520": {
+  "id": "TX-FRCL-2026-9520",
+  "lender_type": "small_balance_trust",
+  "borrower": "Reggae Hut, Inc.",
+  "summary": "A Velocity securitization trust is foreclosing on a four-unit property at 5302 La Branch Street, Houston.",
+  "why_buy": "Little clear reason: a securitization trust holds it, although the early default may make the servicer willing to discuss.",
+  "red_flags": [
+   "Small four-unit residential property",
+   "State liens and older IRS liens",
+   "2025 Houston Business Development deed of trust",
+   "Original $1.53M vs $1.34M assessed"
+  ],
+  "next_step": "Call Velocity to ask about note sales and surviving liens.",
+  "collateral_doubt": false,
+  "hash": "44619ae567c63b6c90dc03297594436d3784c0d9"
+ },
+ "TX-FRCL-2026-9537": {
+  "id": "TX-FRCL-2026-9537",
+  "lender_type": "private",
+  "borrower": "Bluestone Property Investments, LLC",
+  "summary": "Virgo Finance is foreclosing a $200,000 original loan on office Suites A-H at 13664 Breton Ridge Street, Houston.",
+  "why_buy": "A small private lender may sell a recent defaulted loan for a quick cash exit.",
+  "red_flags": [
+   "Match shows $22K vacant land, Suite H",
+   "Filed notice marked Attorney Review Draft",
+   "June 2026 deeds with Tyson Bryant",
+   "Other lenders' deeds of trust recorded"
+  ],
+  "next_step": "Call Virgo to confirm which suites secure the loan and price.",
+  "collateral_doubt": true,
+  "hash": "601c84f0e71fa1b2ada7ee4a942884a698a363dc"
+ },
+ "TX-FRCL-2026-9549": {
+  "id": "TX-FRCL-2026-9549",
+  "lender_type": "private",
+  "borrower": "Not named",
+  "summary": "A loan serviced by RealFin Fund I is being foreclosed on property at 500 N. Shepherd Drive, Houston.",
+  "why_buy": "A private fund servicer suggests a negotiable holder, but the actual lender is not legible, so this is unconfirmed.",
+  "red_flags": [
+   "Lender and borrower unidentified",
+   "Matched property shows different owner",
+   "No loan amount or date",
+   "Borders flood control easement"
+  ],
+  "next_step": "Call RealFin to identify the holder, borrower, collateral and note price.",
+  "collateral_doubt": true,
+  "hash": "62692cc83aaf4e4a8b0b98d6ff80f4a8057f6148"
+ },
+ "TX-FRCL-2026-9558": {
+  "id": "TX-FRCL-2026-9558",
+  "lender_type": "bank",
+  "borrower": "Svar Investment LLC",
+  "summary": "Lender unnamed in the notice, apparently State Bank of Texas, is foreclosing a 2022 loan to Svar Investment, possibly on a Channelview commercial building.",
+  "why_buy": "A bank facing a borrower with a recent State of Texas lien might prefer a quick loan sale, though nothing shows it wants one.",
+  "red_flags": [
+   "Sale January 5, under two weeks away",
+   "Exhibit A illegible; property unconfirmed",
+   "State of Texas lien recorded August 2026",
+   "Lender inferred from county records only"
+  ],
+  "next_step": "Pull deed of trust RP-2022-234524, then call State Bank of Texas now.",
+  "collateral_doubt": true,
+  "hash": "411ce9ef8ad48c8c56cc8a313899b219686ccb88"
+ },
+ "TX-FRCL-2026-8386": {
+  "id": "TX-FRCL-2026-8386",
+  "lender_type": "bank",
+  "borrower": "Anis Rahman and Anjum Rahman",
+  "summary": "Wells Fargo is foreclosing on Anis and Anjum Rahman's commercial building at 111 W Dyna Drive, Houston.",
+  "why_buy": "No strong reason: nothing shows Wells Fargo wants to sell, though the small original loan of $150,000 makes a purchase manageable.",
+  "red_flags": [
+   "Modified in 2018; new terms unstated",
+   "Trustee may sell only part of property",
+   "Loan date not given"
+  ],
+  "next_step": "Call Wells Fargo's listed contact and ask whether it will sell the note.",
+  "collateral_doubt": false,
+  "hash": "9a386c7414b11bc13766d0caa2913afa61b3b60c"
+ },
+ "TX-FRCL-2026-9267": {
+  "id": "TX-FRCL-2026-9267",
+  "lender_type": "house_lender",
+  "borrower": "Everett A. Hillard and Vera Faye Hillard",
+  "summary": "Onity Mortgage is foreclosing a 2009 Bank of America loan to the Hillards on 6630 Winton Street, Houston.",
+  "why_buy": "No good reason: this looks like a home loan run by a mortgage servicer, which is unlikely to sell it individually.",
+  "red_flags": [
+   "Likely a house, not commercial",
+   "Assessor shows no square footage or year",
+   "Loan's actual owner not named",
+   "Original loan about equals assessed value"
+  ],
+  "next_step": "Skip; if pursuing, call Onity to confirm property type and loan owner.",
+  "collateral_doubt": false,
+  "hash": "1fbb91c3a4a5abaa2602ce2b2fd57674bbbacacb"
+ },
+ "TX-FRCL-2026-9756": {
+  "id": "TX-FRCL-2026-9756",
+  "lender_type": "small_balance_trust",
+  "borrower": "Mikell Akiya Bellinger",
+  "summary": "UMB Bank, as trustee for Verus Securitization Trust 2024-4, is foreclosing on Mikell Bellinger's small apartment property at 5435 Margarita Street, Houston.",
+  "why_buy": "No strong reason: securitization trusts often limit single-loan sales, though the servicer can confirm whether this one is possible.",
+  "red_flags": [
+   "$418,500 loan versus $180,150 assessed value",
+   "Matched address carries a \"4\" suffix",
+   "Small residential property, not true commercial",
+   "Held in a securitization trust"
+  ],
+  "next_step": "Call Shellpoint and ask whether the trust will sell this loan.",
+  "collateral_doubt": false,
+  "hash": "449343bdb23a41700f688388463202762ff7889e"
+ }
+}

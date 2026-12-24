@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Note deals</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f5f4f1;
+    --surface: #ffffff;
+    --surface-2: #f0efeb;
+    --text: #191919;
+    --text-2: #666666;
+    --line: #e3e1dc;
+    --accent: #257de0;
+    --accent-soft: #e6effb;
+    --s-foreclosure: #257de0;   /* categorical slot 1 */
+    --s-condo: #f47230;         /* slot 2 */
+    --s-tax: #00b894;           /* slot 3 */
+    --star: #c98a00;
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --bg: #121212; --surface: #191919; --surface-2: #222222; --text: #efefef; --text-2: #9c9c9c;
+      --line: #2e2e2e; --accent: #338ced; --accent-soft: #1b2a3d;
+      --s-foreclosure: #338ced; --s-condo: #e76624; --s-tax: #00a888; --star: #e6b23c;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121212; --surface: #191919; --surface-2: #222222; --text: #efefef; --text-2: #9c9c9c;
+    --line: #2e2e2e; --accent: #338ced; --accent-soft: #1b2a3d;
+    --s-foreclosure: #338ced; --s-condo: #e76624; --s-tax: #00a888; --star: #e6b23c;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.5);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex; flex-direction: column; }
+  button, input, select { font: inherit; color: inherit; }
+  a { color: var(--accent); }
+
+  header { padding: 14px 20px 10px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end;
+    border-bottom: 1px solid var(--line); background: var(--surface); }
+  .brand h1 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+  .brand p { margin: 2px 0 0; color: var(--text-2); font-size: 12.5px; }
+  .tiles { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+  .tile { background: var(--surface-2); border-radius: 10px; padding: 7px 12px; min-width: 96px; }
+  .tile b { display: block; font-size: 19px; font-variant-numeric: tabular-nums; }
+  .tile span { color: var(--text-2); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; box-shadow: 0 0 0 2px var(--surface); }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 20px; align-items: center;
+    background: var(--surface); border-bottom: 1px solid var(--line); }
+  .filters input[type=search] { flex: 1 1 220px; min-width: 160px; padding: 7px 11px; border: 1px solid var(--line);
+    border-radius: 9px; background: var(--bg); }
+  .chip { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 6px 12px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .chip[aria-pressed="false"] { opacity: .5; }
+  .chip[aria-pressed="false"] .dot { background: transparent !important; box-shadow: inset 0 0 0 2px var(--text-2); }
+  select { padding: 6px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); }
+  .count { color: var(--text-2); margin-left: auto; font-variant-numeric: tabular-nums; }
+
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(340px, 430px) 1fr; }
+  .side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--surface); }
+  .hoods { padding: 12px 16px 8px; border-bottom: 1px solid var(--line); }
+  .hoods h2, .panel h3 { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--text-2); letter-spacing: .02em; }
+  .bars { display: flex; flex-direction: column; gap: 3px; max-height: 190px; overflow: auto; padding-right: 4px; }
+  .bar { display: grid; grid-template-columns: 150px 1fr 32px; gap: 8px; align-items: center; cursor: pointer;
+    border-radius: 6px; padding: 1px 4px; background: none; border: 0; text-align: left; }
+  .bar:hover, .bar.on { background: var(--accent-soft); }
+  .bar .lbl { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar .track { height: 10px; }
+  .bar .fill { height: 10px; background: var(--accent); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .bar .n { font-size: 12px; color: var(--text-2); text-align: right; font-variant-numeric: tabular-nums; }
+  .list { overflow: auto; flex: 1; padding: 8px; }
+  .card { display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
+  .card:hover, .card.hl { border-color: var(--accent); }
+  .card .top { display: flex; gap: 8px; align-items: baseline; }
+  .card .addr { font-weight: 600; flex: 1; }
+  .card .when { color: var(--text-2); font-size: 12px; white-space: nowrap; }
+  .card .sub { color: var(--text-2); font-size: 12.5px; margin-top: 2px; }
+  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tag { font-size: 12px; display: inline-flex; align-items: center; gap: 5px; background: var(--surface-2);
+    border-radius: 999px; padding: 2px 9px; }
+  .more { width: 100%; padding: 9px; border: 1px dashed var(--line); border-radius: 10px; background: none; cursor: pointer; color: var(--text-2); }
+  .starbtn { background: none; border: 0; cursor: pointer; font-size: 16px; line-height: 1; color: var(--text-2); padding: 0 2px; }
+  .starbtn[aria-pressed="true"] { color: var(--star); }
+
+  #map { min-height: 300px; }
+  .leaflet-container { background: var(--surface-2); font: inherit; }
+  .leaflet-tooltip { background: var(--surface); color: var(--text); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 8px; }
+  .leaflet-tooltip-top:before { border-top-color: var(--surface); }
+
+  /* detail drawer */
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); background: var(--surface);
+    box-shadow: var(--shadow); z-index: 1000; transform: translateX(105%); transition: transform .22s ease; display: flex; flex-direction: column; }
+  .drawer.open { transform: none; }
+  .dhead { padding: 14px 18px 10px; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: flex-start; }
+  .dhead h2 { margin: 0; font-size: 19px; }
+  .dhead p { margin: 2px 0 0; color: var(--text-2); }
+  .dhead .x { margin-left: auto; background: var(--surface-2); border: 0; border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 18px; }
+  .dbody { overflow: auto; padding: 14px 18px 30px; }
+  .sv { width: 100%; aspect-ratio: 16/10; border: 0; border-radius: 12px; background: var(--surface-2); display: block; }
+  .photo-links { font-size: 12.5px; color: var(--text-2); margin: 6px 0 14px; }
+  .panel { margin: 0 0 18px; }
+  .sig { border: 1px solid var(--line); border-left: 4px solid var(--sc); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+  .sig h4 { margin: 0 0 2px; font-size: 14px; }
+  .sig p.why { margin: 0 0 8px; color: var(--text-2); font-size: 12.5px; }
+  dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; }
+  dl.kv dt { color: var(--text-2); }
+  dl.kv dd { margin: 0; overflow-wrap: anywhere; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .fact { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
+  .fact span { display: block; color: var(--text-2); font-size: 12px; }
+  .fact b { font-size: 15px; font-variant-numeric: tabular-nums; }
+  table.comps { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.comps td { padding: 4px 0; border-bottom: 1px solid var(--line); }
+  table.comps td.r { text-align: right; font-variant-numeric: tabular-nums; }
+  .transit { display: flex; flex-direction: column; gap: 6px; }
+  .stop { display: flex; align-items: center; gap: 8px; }
+  .route { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px;
+    font-weight: 700; color: #fff; flex: none; }
+  .route.pill { width: auto; border-radius: 6px; padding: 0 7px; background: var(--surface-2); color: var(--text); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .links a { text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; font-size: 13px; }
+  .links a:hover { border-color: var(--accent); }
+  .note { font-size: 12.5px; color: var(--text-2); }
+  .empty { color: var(--text-2); padding: 30px 12px; text-align: center; }
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.25); z-index: 999; display: none; }
+  .scrim.open { display: block; }
+
+  .addbtn { border-style: dashed; }
+  .seg { display: inline-flex; background: var(--surface-2); border-radius: 9px; padding: 3px; margin-bottom: 8px; }
+  .seg button { border: 0; background: none; border-radius: 7px; padding: 4px 12px; cursor: pointer; color: var(--text-2); }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .unitp { background: var(--accent-soft); border-radius: 14px; padding: 12px 14px; }
+  .unitrow { display: flex; gap: 14px; align-items: stretch; }
+  .unitfacts { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .unitfacts .big { font-size: 17px; font-weight: 600; }
+  .est b { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .est span { color: var(--text-2); }
+  .stack { width: 34px; display: flex; flex-direction: column; gap: 2px; padding: 4px; background: var(--surface); border-radius: 6px; flex: none; justify-content: flex-end; }
+  .stack i { display: block; flex: 1; min-height: 2px; max-height: 9px; background: var(--line); border-radius: 2px; }
+  .stack i.on { background: var(--accent); }
+  .sub2 { margin: 12px 0 6px; font-size: 12.5px; color: var(--text-2); }
+  .samelist { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .sameunit { display: flex; align-items: baseline; gap: 10px; background: var(--surface); border-radius: 10px; padding: 8px 10px; text-decoration: none; color: var(--text); border: 1px solid transparent; }
+  .sameunit:hover { border-color: var(--accent); }
+  .sameunit span { color: var(--text-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .sameunit em { font-style: normal; font-size: 12px; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 1px 8px; }
+  .sameunit .go { margin-left: auto; color: var(--accent); }
+  dialog { border: 0; border-radius: 16px; padding: 0; background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+    width: min(560px, calc(100vw - 32px)); }
+  dialog::backdrop { background: rgba(0,0,0,.35); }
+  .dlg { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .dlg-head { display: flex; align-items: center; }
+  .dlg-head h2 { margin: 0; font-size: 18px; }
+  .dlg-head .x { margin-left: auto; background: var(--surface-2); border: 0; border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 18px; }
+  .dlg .note { margin: 0; }
+  .drop { border: 2px dashed var(--line); border-radius: 12px; padding: 16px; text-align: center; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+  .drop span { color: var(--text-2); font-size: 13px; }
+  .drop.over, .drop:hover { border-color: var(--accent); }
+  .or { text-align: center; color: var(--text-2); font-size: 12px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid2 label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--text-2); }
+  .grid2 .wide { grid-column: 1 / -1; }
+  .grid2 input, .grid2 select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--text); font-size: 14px; }
+  .dlg-foot { display: flex; justify-content: flex-end; gap: 8px; }
+  .chip.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .status { margin: 0; font-size: 13px; min-height: 1em; }
+  .status.err { color: #d03b3b; }
+  .mail { display: flex; flex-direction: column; gap: 8px; }
+  .mail div { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
+  .mail small { color: var(--text-2); display: block; }
+
+  @media (max-width: 820px) {
+    body { height: auto; }
+    main { grid-template-columns: 1fr; }
+    #map { height: 46vh; order: -1; }
+    .side { border-right: 0; }
+    .list { overflow: visible; }
+    header, .filters { padding-left: 16px; padding-right: 16px; }
+    .tiles { margin-left: 0; }
+    .bar { grid-template-columns: 120px 1fr 28px; }
+  }
+
+  .tabs { display: inline-flex; background: var(--surface-2); border-radius: 10px; padding: 3px; }
+  .tabs a { text-decoration: none; color: var(--text-2); padding: 6px 14px; border-radius: 8px; }
+  .tabs a[aria-current] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.12); font-weight: 600; }
+
+  .score { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-size: 16px; background: var(--accent-soft); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .card .top { align-items: center; }
+  .card .addr small { display: block; font-weight: 400; color: var(--text-2); font-size: 12.5px; }
+  .card .val { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .card .val small { display: block; font-weight: 400; color: var(--text-2); font-size: 12px; }
+  .card p { margin: 6px 0 0; font-size: 13px; }
+  .part { display: grid; grid-template-columns: 170px 1fr 54px; gap: 10px; align-items: center; padding: 4px 0; }
+  .part .track { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+  .part .fill { display: block; height: 8px; background: var(--accent); }
+  .part b { text-align: right; font-variant-numeric: tabular-nums; }
+  .part small { grid-column: 1 / -1; color: var(--text-2); margin-top: -3px; }
+  .out { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .out > div { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; }
+  .out h4 { margin: 0 0 4px; font-size: 13px; }
+  .out b { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .warn { color: #c0392b; }
+  .dbody ul { margin: 4px 0; padding-left: 18px; }
+  textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: inherit; font: inherit; padding: 8px 10px; }
+  .localonly { display: none; }
+  .islocal .localonly { display: inline-flex; }
+  @media (max-width: 820px) { .part { grid-template-columns: 130px 1fr 48px; } .out { grid-template-columns: 1fr; } }
+  .cite { border: 0; background: var(--accent-soft); color: var(--accent); border-radius: 5px; font-size: 11px; line-height: 1; padding: 3px 6px; margin-left: 6px; cursor: pointer; text-decoration: none; vertical-align: 1px; white-space: nowrap; display: inline-block; }
+  .fact span .cite, .fact b .cite { display: inline-block; }
+  .cite.bad { background: #fdecea; color: #c0392b; }
+  .cite:hover { outline: 1px solid currentColor; }
+  #src { width: min(860px, calc(100vw - 32px)); max-height: calc(100vh - 40px); }
+  #src .dlg { max-height: calc(100vh - 40px); }
+  .page { position: relative; overflow: auto; border: 1px solid var(--line); border-radius: 10px; min-height: 120px; flex: 1; background: #fff; }
+  .page > div { position: relative; }
+  .page img { width: 100%; display: block; }
+  .page i { position: absolute; background: rgba(255, 214, 0, .42); mix-blend-mode: multiply; border-radius: 2px; }
+  .srcrow { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .srcrow td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+  .srcrow tr.hit { background: rgba(255, 214, 0, .3); }
+  blockquote { margin: 0; padding: 6px 12px; border-left: 3px solid var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>Note deals</h1><p id="built"></p></div>
+  <nav class="tabs"><a href="index.html">Homes</a><a href="notes.html" aria-current="page">Note deals</a></nav>
+  <div class="tiles" id="tiles"></div>
+</header>
+<div class="filters" role="search">
+  <input type="search" id="q" placeholder="Search borrower, lender, address, case…" aria-label="Search">
+  <select id="kind" aria-label="Property"><option value="commercial">Commercial and apartments</option><option value="house">Houses and house lots</option><option value="auction">Auction set, needs a name lookup</option><option value="unmatched">No property matched</option><option value="">Everything</option></select>
+  <select id="lender" aria-label="Lender"><option value="">Any lender</option></select>
+  <select id="county" aria-label="County"><option value="">All counties</option></select>
+  <select id="min" aria-label="Property value"><option value="0">Any value</option><option value="500000">$500K+</option><option value="1000000">$1M+</option><option value="3000000">$3M+</option><option value="10000000">$10M+</option></select>
+  <select id="sort" aria-label="Sort"><option value="score">Best score</option><option value="loan">Biggest loan</option><option value="value">Highest value</option><option value="new">Newest case</option></select>
+  <button class="chip" id="savedOnly" aria-pressed="false">★ Saved</button>
+  <button class="chip addbtn localonly" id="add">+ Add cases</button>
+  <button class="chip" id="csv">Export call list</button>
+  <span class="count" id="count"></span>
+</div>
+<main>
+  <section class="side"><div class="list" id="list"></div></section>
+  <div id="map"></div>
+</main>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Deal details">
+  <div class="dhead"><div><h2 id="dTitle"></h2><p id="dSub"></p></div><button class="starbtn" id="dStar" aria-pressed="false" title="Save" aria-label="Save">★</button><button class="x" id="dClose" aria-label="Close">×</button></div>
+  <div class="dbody" id="dBody"></div>
+</aside>
+<dialog id="dlg" aria-labelledby="dlgT"><form method="dialog" class="dlg" id="form">
+  <div class="dlg-head"><h2 id="dlgT">Add cases</h2><button class="x" value="cancel" aria-label="Close">×</button></div>
+  <p class="note">For courts that only let people in: search there, then export the results or copy the whole page. Claude keeps the commercial foreclosures and looks up each property.</p>
+  <div class="grid2"><label class="wide">Which court is it from?<select id="court"><option>New York</option><option>Miami-Dade</option><option>Palm Beach</option><option>Collier</option><option>Lee</option><option>Hillsborough</option></select></label></div>
+  <p class="note" id="how"></p>
+  <label class="drop"><input type="file" id="file" accept=".csv,.xlsx,.pdf,.html,.htm,.txt,.tsv" hidden><b>Upload the export</b><span id="fname">CSV, Excel, PDF or saved web page</span></label>
+  <textarea id="paste" aria-label="Paste results" placeholder="…or paste the results here"></textarea>
+  <div class="or">or type one in</div>
+  <div class="grid2">
+    <label>County<select name="county"><option>Miami-Dade</option><option>Palm Beach</option><option>Collier</option><option>Lee</option><option>Hillsborough</option><option>Manhattan</option><option>Brooklyn</option><option>Queens</option><option>Bronx</option><option>Staten Island</option></select></label>
+    <label>Case or index #<input name="case" autocomplete="off"></label>
+    <label>Lender (plaintiff)<input name="plaintiff" autocomplete="off"></label>
+    <label>Borrower (defendant)<input name="defendant" autocomplete="off"></label>
+    <label class="wide">Property address<input name="address" autocomplete="off"></label>
+    <label>Filed<input name="filed" type="date"></label>
+    <label>Debt, if known<input name="amount" placeholder="3,000,000" autocomplete="off"></label>
+  </div>
+  <p class="status" id="st" role="status"></p>
+  <div class="dlg-foot"><button class="chip" value="cancel">Cancel</button><button class="chip primary" id="save" value="default">Add</button></div>
+</form></dialog>
+<dialog id="src" aria-labelledby="srcT"><div class="dlg">
+  <div class="dlg-head"><h2 id="srcT">Source</h2><button class="x" id="srcX" aria-label="Close">×</button></div>
+  <blockquote id="srcQ"></blockquote><p class="status err" id="srcW"></p><div class="page" id="srcP"></div><div class="links" id="srcL"></div>
+</div></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="notes.js"></script>
+<script>
+(() => {
+  const D = window.NOTES || { cases: [] }, C = D.cases, $ = (i) => document.getElementById(i);
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const store = { get(k, d) { try { return JSON.parse(localStorage.getItem("notes:" + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem("notes:" + k, JSON.stringify(v)); } catch {} } };
+  const money = (n) => { if (n == null) return "—"; const a = Math.abs(n), s = n < 0 ? "-$" : "$"; return a >= 1e6 ? s + (a / 1e6).toFixed(a >= 1e7 ? 1 : 2).replace(/\.?0+$/, "") + "M" : s + Math.round(a / 1000) + "K"; };
+  const day = (s) => { const d = new Date(s + "T12:00:00"); return !s || isNaN(d) ? "—" : d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); };
+  const S = Object.assign({ q: "", kind: "commercial", lender: "", county: "", min: "0", sort: "score", saved: false }, store.get("filters", {}));
+  let saved = new Set(store.get("saved", [])), notes = store.get("notes", {}), calc = store.get("calc", {}), cur = [], openId = null;
+  const local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+  document.body.classList.toggle("islocal", local);
+  const borrower = (c) => c.style.split(/\s+vs?\.?\s+/i).slice(1).join(" vs ") || c.style, lender = (c) => c.style.split(/\s+vs?\.?\s+/i)[0];
+  const title = (c) => c.main?.address ? c.main.address + (c.main.city ? ", " + c.main.city : "") : borrower(c);
+  C.forEach((c) => { c._h = [c.style, c.case, c.lender_label, c.county, ...c.parcels.map((p) => p.address + " " + p.use + " " + p.owner), ...c.defendants.map((d) => d.name)].join(" ").toLowerCase(); });
+
+  $("built").textContent = D.built ? `Foreclosures with confirmed loan details · updated ${new Date(D.built).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}` : "No data yet: run python3 notes.py";
+  const com = C.filter((c) => c.kind === "commercial");
+  [[C.length, "open cases"], [com.length, "commercial or apartments"], [com.filter((c) => c.value >= 1e6).length, "worth $1M or more"], [C.filter((c) => c.loan?.original).length, "with loan amount"]].forEach(([n, l]) => { const t = el("div", "tile"); t.append(el("b", "", n), el("span", "", l)); $("tiles").append(t); });
+  [...new Set(C.map((c) => c.lender_label))].sort().forEach((x) => $("lender").append(new Option(x, x)));
+  [...new Set(C.map((c) => c.county))].sort().forEach((x) => $("county").append(new Option(x, x)));
+  ["q", "kind", "lender", "county", "min", "sort"].forEach((k) => { $(k).value = S[k]; if ($(k).value !== S[k]) { S[k] = ""; $(k).value = k === "min" ? "0" : k === "sort" ? "score" : ""; } $(k).oninput = (e) => { S[k] = e.target.value; update(); }; });
+  $("savedOnly").setAttribute("aria-pressed", String(S.saved));
+  $("savedOnly").onclick = (e) => { S.saved = !S.saved; e.currentTarget.setAttribute("aria-pressed", String(S.saved)); update(); };
+
+  const map = L.map("map", { preferCanvas: true, maxZoom: 16 }).setView([27.95, -82.45], 10);
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches ? "Dark" : "Light";
+  ["Base", "Reference"].forEach((l) => L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${dark}_Gray_${l}/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16, attribution: l === "Base" ? "Tiles &copy; Esri" : "" }).addTo(map));
+  const layer = L.layerGroup().addTo(map), marks = {};
+
+  function star(c, b) { b.setAttribute("aria-pressed", String(saved.has(c.id))); b.onclick = (e) => { e.stopPropagation(); saved.has(c.id) ? saved.delete(c.id) : saved.add(c.id); store.set("saved", [...saved]); b.setAttribute("aria-pressed", String(saved.has(c.id))); if (b.id === "dStar") list(); }; }
+  function list() {
+    const box = $("list"); box.innerHTML = "";
+    if (!cur.length) box.append(el("div", "empty", "Nothing matches these filters."));
+    cur.forEach((c) => {
+      const d = el("div", "card"), top = el("div", "top"), a = el("span", "addr", title(c)), v = el("span", "val", money(c.value)), s = el("button", "starbtn", "★"), tags = el("div", "tags");
+      d.tabIndex = 0; s.setAttribute("aria-label", "Save"); star(c, s);
+      const sc = el("span", "score", c.score); sc.title = "Score out of 100";
+      a.append(el("small", "", [c.main?.use || "No property matched", c.county].join(" · "))); v.append(el("small", "", c.owed ? `${c.debt_source === "estimate" ? "~" : ""}${money(c.owed)} owed` : "value"));
+      top.append(sc, a, v, s);
+      tags.append(el("span", "tag", c.lender_label), el("span", "tag", (c.stage || "").startsWith("Decided") ? "Judge decided " + day(c.stage_date) : c.auction ? "Auction " + day(c.auction) : c.days != null ? `Filed ${c.days} days ago` : "Filing date unknown"), el("span", "tag", c.loan?.original && !c.loan.sure ? `Possible loan: ${money(c.loan.original)}` : c.loan?.original ? `Loan ${money(c.loan.original)}` : "Loan amount not found"));
+      if (c.recorded.some((r) => /released|satisfied/i.test(r[1])) && c.state === "FL") tags.append(el("span", "tag warn", "Possible payoff"));
+      if (c.reposted?.length) tags.append(el("span", "tag", "Sale put off before"));
+      d.append(top); d.append(el("p", "", c.ai?.summary || `${lender(c)} v. ${borrower(c)}`)); d.append(tags);
+      d.onclick = () => open(c); d.onkeydown = (e) => { if (e.key === "Enter" && e.target === d) open(c); };
+      d.onmouseenter = () => marks[c.id]?.setStyle({ radius: 12 }); d.onmouseleave = () => marks[c.id]?.setStyle({ radius: 7 });
+      box.append(d);
+    });
+  }
+  function update() {
+    store.set("filters", S);
+    const q = S.q.toLowerCase().split(/\s+/).filter(Boolean);
+    cur = C.filter((c) => (!S.kind || c.kind === S.kind) && (!S.lender || c.lender_label === S.lender) && (!S.county || c.county === S.county) && (c.value || 0) >= +S.min && (!S.saved || saved.has(c.id)) && q.every((w) => c._h.includes(w)));
+    cur.sort({ score: (a, b) => b.score - a.score || (b.value || 0) - (a.value || 0), value: (a, b) => (b.value || 0) - (a.value || 0), loan: (a, b) => (b.loan?.original || 0) - (a.loan?.original || 0), new: (a, b) => (b.filed || "").localeCompare(a.filed || "") }[S.sort]);
+    $("count").textContent = `${cur.length} shown`; list();
+    layer.clearLayers(); const col = getComputedStyle(document.documentElement);
+    const pts = cur.filter((c) => c.main?.lat);
+    pts.forEach((c) => { const m = L.circleMarker([c.main.lat, c.main.lng], { radius: 7, weight: 2, color: col.getPropertyValue("--surface").trim(), fillColor: col.getPropertyValue("--accent").trim(), fillOpacity: .35 + .6 * Math.min(1, c.score / 80) }); m.bindTooltip(el("span", "", `${c.score} · ${title(c)} · ${money(c.value)}`), { direction: "top" }); m.on("click", () => open(c)); m.addTo(layer); marks[c.id] = m; });
+    if (pts.length) map.fitBounds(L.latLngBounds(pts.map((c) => [c.main.lat, c.main.lng])).pad(.08), { maxZoom: 14 });
+  }
+
+  const PARCEL = "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0/query";
+  const RECORD = "https://publicaccess.hillsclerk.com/oripublicaccess/?instrument=";
+  const isInst = (x) => /^20\d{8}$/.test(String(x || ""));
+  function chip(label, act, bad) { const b = el(typeof act === "string" ? "a" : "button", "cite" + (bad ? " bad" : ""), label); if (typeof act === "string") { b.href = act; b.target = "_blank"; b.rel = "noopener"; b.title = "Open the source"; } else { b.type = "button"; b.title = "See where this comes from"; b.onclick = (e) => { e.stopPropagation(); act(); }; } return b; }
+  function showSource(title, quote, build, links, warn) { $("srcT").textContent = title; $("srcQ").textContent = quote || ""; $("srcQ").hidden = !quote; $("srcW").textContent = warn || ""; $("srcW").hidden = !warn; const p = $("srcP"); p.innerHTML = ""; $("srcL").innerHTML = ""; links.forEach(([t, u]) => $("srcL").append(link(t, u))); $("src").showModal(); build(p); }
+  // a quote found on a scanned page
+  function doc(c, field) {
+    const s = c.cites?.[field]; if (!s) return c.unverified?.includes(field) ? chip("not verified", c.loan?.instrument ? RECORD + c.loan.instrument : () => {}, true) : null;
+    return chip("p. " + s.page + (s.ok ? "" : " ?"), () => showSource(`${s.source}, page ${s.page}`, "“" + s.quote + "”", (p) => {
+      const d = el("div"), im = el("img"); im.alt = "Page " + s.page; d.append(im); s.boxes.forEach(([x, y, w, k]) => { const m = el("i"); m.style.cssText = `left:${x * 100 - .4}%;top:${y * 100 - .2}%;width:${w * 100 + .8}%;height:${k * 100 + .4}%`; d.append(m); }); p.append(d);
+      im.onload = () => { p.scrollTop = Math.max(0, (s.boxes[0]?.[1] || 0) * im.clientHeight - 90); }; im.src = s.img;
+    }, s.url ? [["County notices page", s.url], ["This page on its own", s.img]] : s.instrument ? [["Official county record", RECORD + s.instrument], ["This page on its own", s.img]] : [["This page on its own", s.img]], s.ok ? "" : s.nohit ? "I couldn't highlight this line, usually because the clerk's stamp covers it. Check the page by eye." : "The number shown wasn't matched on this page. Check it by eye."), !s.ok);
+  }
+  // a field in the parcel roll: opens the state's record with the number highlighted
+  function roll(c, id, field, v) {
+    if (!id || v == null || v === "") return null;
+    if (c.state === "NY") return chip("city record", `https://zola.planning.nyc.gov/l/lot/${id[0]}/${+id.slice(1, 6)}/${+id.slice(6)}`);
+    if (c.state === "TX") {
+      const p = c.parcels.find((x) => x.id === id) || {}, hc = c.county === "Harris";
+      if (c.county === "Bexar") { const B = { OWN_NAME: "Owner", JV: "TotVal", DOR_UC: "State_cd", TOT_LVG_AR: "TOT_GBA", ACT_YR_BLT: "YrBlt", LND_SQFOOT: "Acres" }[field]; return B ? chip("source", "https://maps.bexar.org/arcgis/rest/services/Parcels/MapServer/0/query?" + new URLSearchParams({ where: `PropID=${id}`, outFields: "PropID,Situs,Owner,DBA,State_cd,LandVal,ImprVal,TotVal,TOT_GBA,YrBlt,Acres,LglDesc", returnGeometry: "false", f: "html" }) + "#:~:text=" + encodeURIComponent(B + ":")) : null; }
+      if (p.accounts && /^(JV|LND_SQFOOT|TOT_LVG_AR)$/.test(field)) return chip("source", () => showSource(`${p.accounts.length} tax accounts make up this property`, "", (box) => { const t = el("table", "srcrow"); p.accounts.forEach((a) => { const x = el("tr"); x.append(el("td", "", `${a[1]} · account ${a[0]} · ${a[2]}`), el("td", "", field === "TOT_LVG_AR" ? (a[4] || 0).toLocaleString() + " sq ft" : money(a[3]))); t.append(x); }); box.append(t); }, [["District's bulk files", "https://hcad.org/pdata/"]]));
+      const F = hc ? { OWN_NAME: "owner_name_1", JV: "total_market_val", DOR_UC: "state_class", LND_SQFOOT: "land_sqft" } : { OWN_NAME: "OWNERNAME", JV: "TOTALVALUE", DOR_UC: "Land_State", TOT_LVG_AR: "TOTSQFTLVG", ACT_YR_BLT: "YEARBUILT", LND_SQFOOT: "LANDSIZEFT" };
+      if (F[field]) {
+        const base = hc ? "https://www.gis.hctx.net/arcgis/rest/services/HCAD/Parcels/MapServer/0/query" : "https://services.arcgis.com/HfQs2ClqmipKpmFK/arcgis/rest/services/FBCAD_Public_Parcels_Dec_2024/FeatureServer/0/query";
+        return chip("source", base + "?" + new URLSearchParams({ where: `${hc ? "HCAD_NUM" : "QUICKREFID"}='${id}'`, outFields: hc ? "HCAD_NUM,owner_name_1,site_str_num,site_str_name,state_class,land_sqft,land_value,bld_value,total_market_val,tax_year,clerk_id" : "QUICKREFID,OWNERNAME,SITUS,Land_State,TOTALVALUE,LANDVALUE,IMPVALUE,YEARBUILT,TOTSQFTLVG,LANDSIZEFT,INSTRUNUM", returnGeometry: "false", f: "html" }) + "#:~:text=" + encodeURIComponent(F[field] + ":").replace(/-/g, "%2D"));
+      }
+      return chip("source", () => showSource(`Harris Central Appraisal District, account ${id}`, "", (box) => { const t = el("table", "srcrow"); [["Account", id], ["Owner", p.owner], ["Address", p.address], ["Building area", p.sqft, "TOT_LVG_AR"], ["Year improved", p.year, "ACT_YR_BLT"], ["Units", p.units, "NO_RES_UNT"], ["Structure", p.structure], ["Market value", p.value], ["Last year's value", p.prior], ["Legal description", p.legal]].forEach(([k, v, f]) => { if (!v) return; const x = el("tr", f === field ? "hit" : ""); x.append(el("td", "", k), el("td", "", v)); t.append(x); }); box.append(t); }, [["District's bulk files", "https://hcad.org/pdata/"]]));
+    }
+    const q = new URLSearchParams({ where: `PARCEL_ID='${id}'`, outFields: "PARCEL_ID,OWN_NAME,PHY_ADDR1,PHY_CITY,DOR_UC,JV,LND_SQFOOT,TOT_LVG_AR,NO_RES_UNT,ACT_YR_BLT,SALE_PRC1,SALE_YR1,SALE_PRC2,SALE_YR2,ASMNT_YR", returnGeometry: "false", f: "html" });
+    return chip("source", PARCEL + "?" + q + "#:~:text=" + encodeURIComponent(field + ": " + v).replace(/-/g, "%2D"));
+  }
+  // the row in the court's own file
+  function row(c, ...fields) {
+    if (!c.src) return null;
+    return chip("source", () => showSource(c.source, "", (p) => { const t = el("table", "srcrow"); c.src.row.forEach(([k, v]) => { const x = el("tr", fields.includes(k) ? "hit" : ""); x.append(el("td", "", k), el("td", "", v)); t.append(x); }); p.append(t); t.querySelector(".hit")?.scrollIntoView({ block: "nearest" }); }, [["Open the court's file", c.src.url]]));
+  }
+  const record = (c, i) => c.county === "Harris" && /^[A-Z]*-?[\w-]*\d{5,}$/.test(String(i || "")) && !/^FRCL/.test(i) ? chip("file no. " + i, "https://www.cclerk.hctx.net/applications/websearch/RP.aspx") : isInst(i) && c.county === "Hillsborough" ? chip("record", RECORD + i) : c.state === "NY" && i ? chip("record", "https://a836-acris.nyc.gov/DS/DocumentSearch/DocumentImageView?doc_id=" + i) : null;
+  $("srcX").onclick = () => $("src").close(); $("src").onclick = (e) => { if (e.target === $("src")) $("src").close(); };
+
+  const panel = (t) => { const p = el("div", "panel"); p.append(el("h3", "", t)); return p; };
+  const kv = (rows) => { const d = el("dl", "kv"); rows.forEach(([k, v, src]) => { if (v == null || v === "") return; const x = el("dd", "", v); if (src) x.append(src); d.append(el("dt", "", k), x); }); return d; };
+  const link = (t, h) => { const a = el("a", "", t); a.href = h; a.target = "_blank"; a.rel = "noopener"; return a; };
+  function open(c) {
+    openId = c.id; const b = $("dBody"), m = c.main, ai = c.ai || {}, f = c.filing || {}; b.innerHTML = ""; b.scrollTop = 0;
+    $("dTitle").textContent = title(c); $("dSub").textContent = `Score ${c.score} · ${c.confidence.toLowerCase()} confidence · ${c.county}${c.case ? " case " + c.case : ""}`;
+    star(c, $("dStar"));
+    if (ai.summary) { const p = panel("AI REVIEW"); p.append(el("p", "note", "Claude's opinion, based on the sourced facts below."), el("p", "", ai.summary)); p.append(kv([["Why they might sell", ai.why_buy], ["Next step", ai.next_step]])); if (ai.red_flags?.length) { p.append(el("p", "note", "Watch out for:")); const u = el("ul"); ai.red_flags.forEach((x) => u.append(el("li", "", x))); p.append(u); } b.append(p); }
+    b.append(loanPanel(c));
+    b.append(calculator(c));
+    if (local) { const p = panel(c.state === "TX" ? "READ THE LOAN DOCUMENTS" : "READ THE COMPLAINT"), l = el("label", "drop"), i = el("input"); i.type = "file"; i.accept = ".pdf,application/pdf"; i.hidden = true; const t = el("span", "", "Claude pulls out the balance, default, maturity and liens. Takes a minute or two."); l.append(i, el("b", "", c.state === "TX" ? "Upload the deed of trust or note (PDF)" : "Upload the complaint PDF"), t); i.onchange = () => i.files[0] && upload(c, i.files[0], t); p.append(l); b.append(p); }
+    if (c.vet && c.filing.default_type !== undefined) {
+      const p = panel("CAN WE BUY IT, AND IS IT WORTH IT?"), u = el("ul"); p.append(el("b", "", c.vet[0]));
+      c.vet[1].forEach(([k, t]) => u.append(el("li", k === "bad" ? "warn" : "", (k === "unknown" ? "Check: " : "") + t))); p.append(u);
+      const o = c.owed_today; if (o) p.append(el("p", "note", `If they paid it off today: about ${money(o.total)}, which is principal plus ${money(o.interest)} of interest at ${o.rate}% over ${o.days} days. It grows about ${money(o.per_day)} a day. Estimate, before fees and payments already made.`));
+      b.append(p);
+    }
+    if (c.filing) { const p = panel("FROM THE FILING"); p.append(kv([["Unpaid principal", f.upb && money(f.upb), doc(c, "filing_upb")], ["Total owed", f.total_owed && money(f.total_owed), doc(c, "filing_total_owed")], ["Original loan", f.original_loan && money(f.original_loan), doc(c, "filing_original_loan")], ["Matures", f.maturity_date && day(f.maturity_date), doc(c, "filing_maturity_date")], ["Defaulted", f.default_date && day(f.default_date), doc(c, "filing_default_date")], ["Why", f.default_reason, doc(c, "filing_default_reason")], ["Rate", f.interest_rate, doc(c, "filing_interest_rate")], ["Rate after default", f.default_rate, doc(c, "filing_default_rate")], ["Notice of default", f.notice_of_default, doc(c, "filing_notice_of_default")], ["Behind the lender", f.true_lender, doc(c, "filing_true_lender")], ["Lien position", f.lien_position, doc(c, "filing_lien_position")], ["Property", f.property_address, doc(c, "filing_property_address")], ["Guarantors", f.guarantors?.join(", "), doc(c, "filing_guarantors")], ["Senior liens", f.senior_liens?.join("; "), doc(c, "filing_senior_liens")], ["Red flags", f.red_flags?.join("; "), doc(c, "filing_red_flags")]])); b.append(p); }
+    const sp = panel("WHY THIS SCORE"); c.score_parts.forEach(([n, v, max, why]) => { const r = el("div", "part"), t = el("span", "track"), x = el("span", "fill"); x.style.width = max ? v / max * 100 + "%" : 0; t.append(x); r.append(el("span", "", n), t, el("b", v < 0 ? "warn" : "", max ? `${v}/${max}` : v), el("small", "", why)); sp.append(r); }); b.append(sp);
+    if (m) {
+      const p = panel("PROPERTY");
+      p.append(kv([["Type", m.use, roll(c, m.id, "DOR_UC", m.uc)], ["Building", m.sqft ? m.sqft.toLocaleString() + " sq ft" : null, roll(c, m.id, "TOT_LVG_AR", m.sqft)], ["Land", m.land_sqft ? m.land_sqft.toLocaleString() + " sq ft" : null, roll(c, m.id, "LND_SQFOOT", m.land_sqft)], ["Units", m.units > 1 ? m.units : null, roll(c, m.id, "NO_RES_UNT", m.units)], ["Name", m.name], ["Structure", m.structure], ["Last year's value", m.prior ? money(m.prior) : null], ["Built", m.year, roll(c, m.id, "ACT_YR_BLT", m.year)], ["Owner on tax roll", m.owner, roll(c, m.id, "OWN_NAME", m.owner)], ["Assessor value", m.value ? `${money(m.value)}${m.roll ? " (" + m.roll + ")" : ""}` : null, roll(c, m.id, "JV", m.value)], ["Value from sales", m.comps?.value ? `${money(m.comps.value)} at $${m.comps.ppsf}/sq ft` : null], ["Past sales", m.sales.map((s) => `${money(s[1])} (${s[0]})`).join(", "), m.sales[0] ? roll(c, m.id, "SALE_PRC1", m.sales[0][1]) : null]]));
+      p.append(el("p", "note", { borrower: `Matched because the borrower owns it. Confirm in the ${c.state === "TX" ? "deed of trust" : "complaint"} that this is the property securing the loan.`, "mortgage document": "Matched by the address written in the recorded mortgage.", "legal description": "The borrower owns several properties. This one matches the legal description in the notice.", "address, different owner": "The address matches the notice, but the tax roll shows a different owner than the borrower. Check who owns it before you call.", address: c.state === "TX" ? "Matched by the address in the sale notice." : "Matched by the address you gave.", "co-defendant": "Weak match: owned by another defendant, not the lead borrower.", "service address": "Weak match: this is where the borrower was served, and may not be the collateral." }[m.match]));
+      const lk = el("div", "links"), q = encodeURIComponent(`${m.address}, ${m.city} ${c.state} ${m.zip}`); lk.append(link("Google Maps", "https://www.google.com/maps/search/?api=1&query=" + q), link("Web search", "https://www.google.com/search?q=" + q)); if (m.lat) lk.append(link("Street View", `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${m.lat},${m.lng}`)); p.append(lk); b.append(p);
+      if (c.owned_count > 1) { const o = panel(`BORROWER'S PROPERTIES (${c.owned_count})`), t = el("table", "comps"); c.parcels.forEach((x) => { const r = el("tr"), v = el("td", "r", money(x.value)), s = roll(c, x.id, "JV", x.value); if (s) v.append(s); r.append(el("td", "", `${x.address || "No street address"}, ${x.city}`), el("td", "", x.use), v); t.append(r); }); o.append(t); b.append(o); }
+      if (m.comps?.list?.length) { const o = panel("SIMILAR SALES NEARBY"), t = el("table", "comps"); m.comps.list.forEach((x) => { const r = el("tr"); r.append(el("td", "", x.address), el("td", "r", x.miles != null ? x.miles + " mi" : ""), el("td", "r", "sold " + x.year), el("td", "r", x.built > 1800 ? "built " + x.built : ""), el("td", "r", `$${x.ppsf}/sf`)); const v = el("td", "r", money(x.price)), s = x.id && roll(c, x.id, "SALE_PRC1", x.price); if (s) v.append(s); r.append(v); t.append(r); if (x.note) { const n = el("tr"), d = el("td", "note", x.note); d.colSpan = 6; n.append(d); t.append(n); } }); o.append(t); b.append(o); }
+    }
+    const recs = (name, rows) => { const o = panel(name), t = el("table", "comps"), put = (list) => list.forEach((x) => { const tr = el("tr"), d = el("td", "", x[1] + (x[2] ? ": " + x[2] : "")), s = record(c, x[4]); if (s) d.append(s); if (x[5]) d.append(el("small", "note", " " + x[5])); const dt = el("td", "", day(x[0])); dt.style.cssText = "white-space:nowrap;padding-right:12px;vertical-align:top"; tr.append(dt, d, el("td", "r", x[3] ? money(x[3]) : "")); t.append(tr); }); put(rows.slice(0, 12)); o.append(t); if (rows.length > 12) { const m = el("button", "chip", `Show all ${rows.length}`); m.type = "button"; m.onclick = () => { put(rows.slice(12)); m.remove(); }; o.append(m); } b.append(o); };
+    if (c.records?.length) recs("COUNTY RECORDS FOR THE BORROWER", c.records);
+    (c.related || []).forEach(([n, rows]) => recs("NAMED WITH THE BORROWER: " + n.toUpperCase(), rows));
+    const cp = panel("CASE"); cp.append(kv([["Lender", c.plaintiffs.length || c.src ? lender(c) : null, row(c, "Style", "Title") || doc(c, "current_lender")], ["Borrower", c.defendants.length ? borrower(c) : null, row(c, "Style", "Title") || doc(c, "borrower")], [c.state === "TX" ? "Notice posted" : "Filed", c.filed && day(c.filed), row(c, "DtFile", "FilingDate")], ["Auction", c.auction && day(c.auction), row(c, "Sale date") || doc(c, "sale_date")], ["Sale time", c.sale_time], ["Sale place", c.sale_place], ["Earlier sale dates", (c.reposted || []).map((h) => day(h[0])).join(", ")], ["Trustees", (c.trustees || []).join(", ")], ["Loan servicer", c.servicer], ["Legal description", c.legal], ["Stage", c.stage && c.stage + (c.stage_date !== c.filed ? " " + day(c.stage_date) : "")], ["Type", c.case_type, row(c, "CaseType", "CaseTypeDescription")], ["Judge", c.judge, row(c, "Judge")], ["Source", c.source]]));
+    if (c.attorneys.length) { cp.append(el("p", "note", c.state === "TX" ? "Contacts in the notice:" : "Attorneys listed on the case:")); const x = el("div", "mail"); c.attorneys.slice(0, 6).forEach((a) => { const d = el("div"); d.append(el("small", "", a.firm || ""), el("span", "", [a.name, a.phone, a.email].filter(Boolean).join(" · "))); x.append(d); }); cp.append(x); }
+    if (c.defendants.length) cp.append(el("p", "note", (c.state === "TX" ? "Borrowers: " : "Defendants: ") + c.defendants.map((d) => d.name).join("; ")));
+    if (c.kind === "auction") cp.append(el("p", "note", "Collier publishes the auction list without names. Look up this case number on the clerk's site, then use + Add cases with the borrower or address to match the property."));
+    if (c.src_url) cp.append(link("Open the county's notices page", c.src_url));
+    if (c.county === "Bexar") cp.append(el("p", "note", "The map gives the address and document number only. Look the number up in the county's official records to see the lender and loan.")); if (c.county === "Harris") cp.append(el("p", "note", "Search the notice number above on that page to open the original. Recorded documents are listed by number; the county charges for copies. Texas sales are often cancelled or moved at the last minute, so call the trustee before relying on the date."));
+    if (c.county === "Hillsborough") cp.append(el("p", "note", "The county's bulk file covers only the first weeks of each docket. Search the case number on HOVER for the current status."));
+    b.append(cp);
+    const ev = c.events.filter((e) => !/SUMMONS|File Home|COVER SHEET|DIVISION ASSIGN/i.test(e[1])).concat(c.recorded.map((r) => [r[0], r[1] + " (county records)" + (r[2] ? ": " + (typeof r[2] === "number" ? money(r[2]) : r[2]) : ""), r[3]])).sort((a, z) => (z[0] || "").localeCompare(a[0] || ""));
+    if (ev.length) { const p = panel("TIMELINE"), t = el("table", "comps"); ev.slice(0, 24).forEach((e) => { const r = el("tr"); const d = el("td", "", e[1]), s = e[2] && record(c, e[2]); if (s) d.append(s); r.append(el("td", "", day(e[0])), d); t.append(r); }); p.append(t); b.append(p); }
+    const np = panel("YOUR NOTES"), ta = el("textarea"); ta.value = notes[c.id] || ""; ta.setAttribute("aria-label", "Your notes"); ta.oninput = () => { notes[c.id] = ta.value; store.set("notes", notes); }; np.append(ta, el("p", "note", "Saved in this browser only.")); b.append(np);
+    $("drawer").classList.add("open"); $("scrim").classList.add("open");
+  }
+
+  function loanPanel(c) {
+    const p = panel("THE LOAN"), l = c.loan, fact = (n, v, s, src) => { const f = el("div", "fact"), b = el("b", "", v); if (src) b.append(src); f.append(el("span", "", n), b); if (s) f.append(el("span", "", s)); return f; }, g = el("div", "facts");
+    const est = c.debt_source === "estimate";
+    const ls = l?.loans || [], range = (x) => x && x[0] !== x[1] ? `${money(x[0])} to ${money(x[1])}` : "";
+    if (c.owed) g.append(fact(est ? "Owed now (estimate)" : "Total owed", (est ? "~" : "") + money(c.owed), est ? "range " + range(l.est_range) : "from the " + c.debt_source, doc(c, "filing_total_owed") || doc(c, "judgment_total") || doc(c, "filing_upb")));
+    if (c.upb) g.append(fact(est ? "Principal left (estimate)" : "Unpaid principal", (est ? "~" : "") + money(c.upb), est ? "range " + range(l.est_balance_range) : "", doc(c, "filing_upb")));
+    if (l?.original) g.append(fact((l.sure ? "Original loan" : "Possible original loan") + (ls.length > 1 ? `s (${ls.length})` : ""), money(l.original), ls.length > 1 ? "added together" : day(l.date), ls.length > 1 ? null : doc(c, "loan1_original") || record(c, l.instrument)));
+    if (c.value) g.append(fact("Property value", money(c.value), c.value_basis + (c.value_range ? `: ${money(c.main.comps.value)} from sales, ${money(c.assessed)} assessed` : ""), c.main && c.assessed && !/all \d/.test(c.value_basis) ? roll(c, c.main.id, "JV", c.main.value) : null));
+    if (c.owed && c.value) g.append(fact("Debt vs. value", Math.round(c.owed / c.value * 100) + "%", c.owed < c.value ? money(c.value - c.owed) + " cushion" : money(c.owed - c.value) + " underwater"));
+    if (c.bought) g.append(fact("Borrower paid", money(c.bought[1]), day(c.bought[0]), record(c, c.bought[2])));
+    if (g.children.length) p.append(g);
+    if (!l?.original) p.append(el("p", "note", c.state === "TX" ? "The notice doesn't state the loan amount. The recorded deed of trust will." : "No recorded loan amount found for this case. The complaint will state it."));
+    else {
+      if (!l.sure) p.append(el("p", "note", "This is the borrower's most recent open mortgage, but I couldn't tie it to this lender. Check it before relying on it."));
+      ls.forEach((o, i) => {
+        const k = `loan${i + 1}_`, float = ["prime", "sofr"].includes(o.index) && o.margin != null ? `${o.index === "prime" ? "Prime" : "SOFR"} + ${o.margin} points${o.floor ? `, at least ${o.floor}%` : ""}` : "";
+        if (ls.length > 1) { const t = el("h4", "", `Loan ${i + 1}`); t.style.margin = "14px 0 4px"; p.append(t); }
+        const y = kv([["Original amount", o.original && `${money(o.original)}${o.date ? ", " + day(o.date) : ""}`, doc(c, k + "original") || record(c, o.mortgage)], ["Later changed to", o.restated && `${money(o.restated)}${o.restated_date ? ", " + day(o.restated_date) : ""}`, doc(c, k + "restated") || record(c, o.restated_doc)], ["Principal left", o.est && c.debt_source === "estimate" ? `~${money(o.est)} (estimate)` : null],
+          ["Rate", o.rate && `${o.rate}%${o.rate_until ? " until " + day(o.rate_until) : ""}`, doc(c, k + "rate")], ["Then floats at", float, doc(c, k + "index")], ["Rate after default", o.default_rate ? o.default_rate + "%" : o.default_over ? `${o.default_over} points higher` : null, doc(c, k + "default_rate")], ["Matures", o.maturity && day(o.maturity), doc(c, k + "maturity")], ["Position", o.position !== "unknown" ? o.position : null, doc(c, k + "position")], ["Mortgage", o.mortgage && "Instrument " + o.mortgage, record(c, o.mortgage)]]);
+        y.style.marginTop = "10px"; p.append(y);
+      });
+      const x = kv([["First lender", l.lender], ["Since assigned to", l.assigned.map((a) => `${a[1]} (${day(a[0])})`).join("; ")], ["Guaranteed by", (l.guarantors || []).join("; "), doc(c, "guarantors")], ["Auction date", l.auction_date && day(l.auction_date), doc(c, "auction_date")], ["Secured by", l.properties.join("; "), doc(c, "properties")], ["Mortgage", ls.length ? null : "Instrument " + l.instrument, record(c, l.instrument)], ["Lis pendens", l.lp && "Instrument " + l.lp, doc(c, "mortgage_foreclosed") || record(c, l.lp)]]);
+      x.style.marginTop = "10px"; p.append(x);
+      if (l.others.length) p.append(el("p", "note", "Other mortgages for this borrower with no payoff on file, not part of this case as far as I can tell: " + l.others.map((o) => `${money(o[1])}, ${o[2]} (${o[0].slice(0, 4)})`).join("; "))), p.lastChild.append(...l.others.map((o) => record(c, o[3])).filter(Boolean));
+      if (l.notes.length) { const u = el("ul"); l.notes.forEach((n, i) => { const x = el("li", "", n), s = doc(c, "note" + (i + 1)); if (s) x.append(s); u.append(x); }); p.append(u); }
+      if (est) p.append(el("p", "note", "How the estimate works: " + l.est_how + (c.state === "TX" ? " The lender has the real number." : " The complaint has the real number.")));
+    }
+    return p;
+  }
+
+  function calculator(c) {
+    const p = panel("WHAT WOULD WE MAKE?"), g = el("div", "grid2"), out = el("div"), k = calc[c.id] || {}, inp = {};
+    const base = { value: c.value, owed: c.owed, price: c.upb, costs: null, bid: null };
+    const F = [["value", "Property value"], ["owed", "Total owed on the loan"], ["price", "What we pay for the loan"], ["costs", "Legal, taxes and holding costs"], ["bid", "A lower bid we'd let win (optional)"]];
+    F.forEach(([n, l]) => { const lab = el("label", n === "bid" ? "wide" : "", l), i = el("input"); i.inputMode = "numeric"; const v = k[n] ?? base[n]; i.value = v ? Math.round(v).toLocaleString() : ""; i.placeholder = n === "costs" ? "Defaults to 8% of value" : n === "bid" ? "Leave blank to skip" : "Not known yet"; inp[n] = i; i.oninput = () => { const x = +i.value.replace(/[^\d.]/g, ""); (calc[c.id] ??= {})[n] = x || null; store.set("calc", calc); draw(); }; lab.append(i); g.append(lab); });
+    const val = (n) => +inp[n].value.replace(/[^\d.]/g, "") || null;
+    function draw() {
+      out.innerHTML = ""; const v = val("value"), owed = val("owed"), price = val("price"), costs = val("costs") ?? (v ? v * .08 : null);
+      if (!v) { out.append(el("p", "note", "Add a property value to see the numbers.")); return; }
+      out.append(el("p", "", `Most to pay for the loan: ${money(v * .7 - costs)}`), el("p", "note", "Keeps our total cost at 70% of value, so a normal 70% mortgage could pay investors back."));
+      if (!price) { out.append(el("p", "note", "Add what we'd pay for the loan to see profit.")); return; }
+      const all = price + costs, t = el("table", "comps"), bid = val("bid"), line = (n, s, x) => { const r = el("tr"), d = el("td", "", n); d.append(el("div", "note", s)); r.append(d, el("td", "r" + (x < 0 ? " warn" : ""), (x > 0 ? "+" : "") + money(x))); t.append(r); };
+      out.append(el("p", "", `Break-even: ${money(all)}, everything we'd have in.`));
+      if (owed) {
+        const early = Math.min(costs, costs * .15);
+        line("Borrower pays us off early", `We collect ${money(owed)} after about ${money(early)} of costs`, owed - price - early);
+        line("Auction: someone bids the full debt or more", `We collect ${money(owed)} and no more, however high it goes`, owed - all);
+        if (bid) line(`Auction: we let it go at ${money(bid)}`, `We collect ${money(Math.min(bid, owed))}`, Math.min(bid, owed) - all);
+      }
+      const vs = k.value || !c.value_range ? [v] : [c.value_range[1], v, c.value_range[0]].filter((x, i, z) => z.indexOf(x) === i);
+      vs.forEach((x) => line(`Auction: we win it, worth ${money(x)}`, x === c.assessed ? "Assessor's value" : c.main?.comps?.value === x ? "Value from nearby sales" : "Value above", x - all));
+      out.append(t); if (!owed) out.append(el("p", "note", "Add the total owed to see the cash outcomes. We can't collect more than that."));
+    }
+    p.append(g, out, el("p", "note", "The debt keeps growing until the auction, so the cash outcomes can improve. We can bid up to the full amount owed without new cash. Before financing, income and selling costs. Unpaid property taxes and any senior lien come off the value.")); draw(); return p;
+  }
+
+  const b64 = (f) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(f); });
+  async function post(url, body) { const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }), o = await r.json().catch(() => ({})); if (!r.ok) throw new Error(o.error || "HTTP " + r.status); return o; }
+  async function upload(c, file, t) {
+    t.textContent = "Reading the filing…";
+    try { const u = await b64(file); await post("/api/notes/filing", { id: c.id, name: file.name, pdf: u }); store.set("reopen", c.id); location.reload(); }
+    catch (e) { t.textContent = "Couldn't read it: " + e.message; }
+  }
+  let file = null; $("file").onchange = (e) => { file = e.target.files[0] || null; if (file) $("fname").textContent = file.name; };
+  const HOW = { "New York": "NYSCEF (iapps.courts.state.ny.us): Search as Guest, choose the county and case type Commercial or Real Property Mortgage Foreclosure, then copy the results.", "Miami-Dade": "www2.miamidadeclerk.gov/ocs: sign in, search by case type for commercial foreclosures and dates, then export or copy the results.", "Palm Beach": "appsgp.mypalmbeachclerk.com/eCaseView: enter as a guest, search foreclosure case types by date, then copy the results.", "Collier": "cms.collierclerk.com/CMSWeb: search by the case number shown here, then copy the case page.", "Lee": "matrix.leeclerk.org: search foreclosure case types by date, then copy the results.", "Hillsborough": "Already automatic. Use this only for a case that's missing." };
+  const how = () => { $("how").textContent = HOW[$("court").value]; }; $("court").onchange = how; how();
+  $("add").onclick = () => { $("st").textContent = ""; $("dlg").showModal(); };
+  $("save").onclick = async (e) => {
+    e.preventDefault(); const st = $("st"), entry = Object.fromEntries(["county", "case", "plaintiff", "defendant", "address", "filed", "amount"].map((k) => [k, $("form").elements[k].value]));
+    const paste = $("paste").value.trim(), court = $("court").value;
+    if (!file && !paste && !entry.defendant.trim() && !entry.address.trim()) { st.className = "status err"; st.textContent = "Upload a file, paste the results, or enter a borrower or address."; return; }
+    st.className = "status"; st.textContent = "Reading it and looking up properties. This can take a minute or two."; $("save").disabled = true;
+    try { await post("/api/notes/import", file ? { file: await b64(file), name: file.name, county: court === "New York" ? "" : court } : paste ? { text: paste, county: court === "New York" ? "" : court } : { entry }); store.set("filters", { ...S, kind: "" }); location.reload(); } catch (x) { st.className = "status err"; st.textContent = "Couldn't add it: " + x.message; } finally { $("save").disabled = false; }
+  };
+  $("csv").onclick = () => {
+    const rows = [["Score", "Property", "Type", "County", "Case", "Filed", "Lender", "Lender type", "Borrower", "Estimated value", "Value basis", "Original loan", "Loan date", "Total owed", "Owed is", "Attorneys", "Next step", "Our notes"], ...cur.map((c) => [c.score, title(c), c.main?.use, c.county, c.case, c.filed, lender(c), c.lender_label, borrower(c), c.value, c.value_basis, c.loan?.original, c.loan?.date, c.owed, c.debt_source, c.attorneys.map((a) => [a.name, a.phone, a.email].filter(Boolean).join(" ")).join("; "), c.ai?.next_step, notes[c.id]])];
+    const cell = (x) => { let s = String(x ?? ""); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    const a = el("a"); a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(cell).join(",")).join("\n")], { type: "text/csv" })); a.download = "note-deals-call-list.csv"; a.click();
+  };
+  const close = () => { $("drawer").classList.remove("open"); $("scrim").classList.remove("open"); openId = null; };
+  $("dClose").onclick = close; $("scrim").onclick = close; document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("src").open) close(); });
+  update(); setTimeout(() => { map.invalidateSize(); update(); }, 60);
+  const re = store.get("reopen", null); if (re) { store.set("reopen", null); const c = C.find((x) => x.id === re); if (c) open(c); }
+})();
+</script>
+</body>
+</html>

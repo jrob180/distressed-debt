@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distress Map</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f5f4f1;
+    --surface: #ffffff;
+    --surface-2: #f0efeb;
+    --text: #191919;
+    --text-2: #666666;
+    --line: #e3e1dc;
+    --accent: #257de0;
+    --accent-soft: #e6effb;
+    --s-foreclosure: #257de0;   /* categorical slot 1 */
+    --s-condo: #f47230;         /* slot 2 */
+    --s-tax: #00b894;           /* slot 3 */
+    --star: #c98a00;
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --bg: #121212; --surface: #191919; --surface-2: #222222; --text: #efefef; --text-2: #9c9c9c;
+      --line: #2e2e2e; --accent: #338ced; --accent-soft: #1b2a3d;
+      --s-foreclosure: #338ced; --s-condo: #e76624; --s-tax: #00a888; --star: #e6b23c;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121212; --surface: #191919; --surface-2: #222222; --text: #efefef; --text-2: #9c9c9c;
+    --line: #2e2e2e; --accent: #338ced; --accent-soft: #1b2a3d;
+    --s-foreclosure: #338ced; --s-condo: #e76624; --s-tax: #00a888; --star: #e6b23c;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.5);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex; flex-direction: column; }
+  button, input, select { font: inherit; color: inherit; }
+  a { color: var(--accent); }
+
+  header { padding: 14px 20px 10px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end;
+    border-bottom: 1px solid var(--line); background: var(--surface); }
+  .brand h1 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+  .brand p { margin: 2px 0 0; color: var(--text-2); font-size: 12.5px; }
+  .tiles { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+  .tile { background: var(--surface-2); border-radius: 10px; padding: 7px 12px; min-width: 96px; }
+  .tile b { display: block; font-size: 19px; font-variant-numeric: tabular-nums; }
+  .tile span { color: var(--text-2); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; box-shadow: 0 0 0 2px var(--surface); }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 20px; align-items: center;
+    background: var(--surface); border-bottom: 1px solid var(--line); }
+  .filters input[type=search] { flex: 1 1 220px; min-width: 160px; padding: 7px 11px; border: 1px solid var(--line);
+    border-radius: 9px; background: var(--bg); }
+  .chip { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 6px 12px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .chip[aria-pressed="false"] { opacity: .5; }
+  .chip[aria-pressed="false"] .dot { background: transparent !important; box-shadow: inset 0 0 0 2px var(--text-2); }
+  select { padding: 6px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); }
+  .count { color: var(--text-2); margin-left: auto; font-variant-numeric: tabular-nums; }
+
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(340px, 430px) 1fr; }
+  .side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--surface); }
+  .hoods { padding: 12px 16px 8px; border-bottom: 1px solid var(--line); }
+  .hoods h2, .panel h3 { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--text-2); letter-spacing: .02em; }
+  .bars { display: flex; flex-direction: column; gap: 3px; max-height: 190px; overflow: auto; padding-right: 4px; }
+  .bar { display: grid; grid-template-columns: 150px 1fr 32px; gap: 8px; align-items: center; cursor: pointer;
+    border-radius: 6px; padding: 1px 4px; background: none; border: 0; text-align: left; }
+  .bar:hover, .bar.on { background: var(--accent-soft); }
+  .bar .lbl { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar .track { height: 10px; }
+  .bar .fill { height: 10px; background: var(--accent); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .bar .n { font-size: 12px; color: var(--text-2); text-align: right; font-variant-numeric: tabular-nums; }
+  .list { overflow: auto; flex: 1; padding: 8px; }
+  .card { display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
+  .card:hover, .card.hl { border-color: var(--accent); }
+  .card .top { display: flex; gap: 8px; align-items: baseline; }
+  .card .addr { font-weight: 600; flex: 1; }
+  .card .when { color: var(--text-2); font-size: 12px; white-space: nowrap; }
+  .card .sub { color: var(--text-2); font-size: 12.5px; margin-top: 2px; }
+  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tag { font-size: 12px; display: inline-flex; align-items: center; gap: 5px; background: var(--surface-2);
+    border-radius: 999px; padding: 2px 9px; }
+  .more { width: 100%; padding: 9px; border: 1px dashed var(--line); border-radius: 10px; background: none; cursor: pointer; color: var(--text-2); }
+  .starbtn { background: none; border: 0; cursor: pointer; font-size: 16px; line-height: 1; color: var(--text-2); padding: 0 2px; }
+  .starbtn[aria-pressed="true"] { color: var(--star); }
+
+  #map { min-height: 300px; }
+  .leaflet-container { background: var(--surface-2); font: inherit; }
+  .leaflet-tooltip { background: var(--surface); color: var(--text); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 8px; }
+  .leaflet-tooltip-top:before { border-top-color: var(--surface); }
+
+  /* detail drawer */
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); background: var(--surface);
+    box-shadow: var(--shadow); z-index: 1000; transform: translateX(105%); transition: transform .22s ease; display: flex; flex-direction: column; }
+  .drawer.open { transform: none; }
+  .dhead { padding: 14px 18px 10px; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: flex-start; }
+  .dhead h2 { margin: 0; font-size: 19px; }
+  .dhead p { margin: 2px 0 0; color: var(--text-2); }
+  .dhead .x { margin-left: auto; background: var(--surface-2); border: 0; border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 18px; }
+  .dbody { overflow: auto; padding: 14px 18px 30px; }
+  .sv { width: 100%; aspect-ratio: 16/10; border: 0; border-radius: 12px; background: var(--surface-2); display: block; }
+  .photo-links { font-size: 12.5px; color: var(--text-2); margin: 6px 0 14px; }
+  .panel { margin: 0 0 18px; }
+  .sig { border: 1px solid var(--line); border-left: 4px solid var(--sc); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+  .sig h4 { margin: 0 0 2px; font-size: 14px; }
+  .sig p.why { margin: 0 0 8px; color: var(--text-2); font-size: 12.5px; }
+  dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; }
+  dl.kv dt { color: var(--text-2); }
+  dl.kv dd { margin: 0; overflow-wrap: anywhere; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .fact { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
+  .fact span { display: block; color: var(--text-2); font-size: 12px; }
+  .fact b { font-size: 15px; font-variant-numeric: tabular-nums; }
+  table.comps { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.comps td { padding: 4px 0; border-bottom: 1px solid var(--line); }
+  table.comps td.r { text-align: right; font-variant-numeric: tabular-nums; }
+  .transit { display: flex; flex-direction: column; gap: 6px; }
+  .stop { display: flex; align-items: center; gap: 8px; }
+  .route { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px;
+    font-weight: 700; color: #fff; flex: none; }
+  .route.pill { width: auto; border-radius: 6px; padding: 0 7px; background: var(--surface-2); color: var(--text); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .links a { text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; font-size: 13px; }
+  .links a:hover { border-color: var(--accent); }
+  .note { font-size: 12.5px; color: var(--text-2); }
+  .empty { color: var(--text-2); padding: 30px 12px; text-align: center; }
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.25); z-index: 999; display: none; }
+  .scrim.open { display: block; }
+
+  .addbtn { border-style: dashed; }
+  .seg { display: inline-flex; background: var(--surface-2); border-radius: 9px; padding: 3px; margin-bottom: 8px; }
+  .seg button { border: 0; background: none; border-radius: 7px; padding: 4px 12px; cursor: pointer; color: var(--text-2); }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .unitp { background: var(--accent-soft); border-radius: 14px; padding: 12px 14px; }
+  .unitrow { display: flex; gap: 14px; align-items: stretch; }
+  .unitfacts { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .unitfacts .big { font-size: 17px; font-weight: 600; }
+  .est b { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .est span { color: var(--text-2); }
+  .stack { width: 34px; display: flex; flex-direction: column; gap: 2px; padding: 4px; background: var(--surface); border-radius: 6px; flex: none; justify-content: flex-end; }
+  .stack i { display: block; flex: 1; min-height: 2px; max-height: 9px; background: var(--line); border-radius: 2px; }
+  .stack i.on { background: var(--accent); }
+  .sub2 { margin: 12px 0 6px; font-size: 12.5px; color: var(--text-2); }
+  .samelist { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .sameunit { display: flex; align-items: baseline; gap: 10px; background: var(--surface); border-radius: 10px; padding: 8px 10px; text-decoration: none; color: var(--text); border: 1px solid transparent; }
+  .sameunit:hover { border-color: var(--accent); }
+  .sameunit span { color: var(--text-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .sameunit em { font-style: normal; font-size: 12px; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 1px 8px; }
+  .sameunit .go { margin-left: auto; color: var(--accent); }
+  dialog { border: 0; border-radius: 16px; padding: 0; background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+    width: min(560px, calc(100vw - 32px)); }
+  dialog::backdrop { background: rgba(0,0,0,.35); }
+  .dlg { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .dlg-head { display: flex; align-items: center; }
+  .dlg-head h2 { margin: 0; font-size: 18px; }
+  .dlg-head .x { margin-left: auto; background: var(--surface-2); border: 0; border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 18px; }
+  .dlg .note { margin: 0; }
+  .drop { border: 2px dashed var(--line); border-radius: 12px; padding: 16px; text-align: center; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+  .drop span { color: var(--text-2); font-size: 13px; }
+  .drop.over, .drop:hover { border-color: var(--accent); }
+  .or { text-align: center; color: var(--text-2); font-size: 12px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid2 label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--text-2); }
+  .grid2 .wide { grid-column: 1 / -1; }
+  .grid2 input, .grid2 select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--text); font-size: 14px; }
+  .dlg-foot { display: flex; justify-content: flex-end; gap: 8px; }
+  .chip.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .status { margin: 0; font-size: 13px; min-height: 1em; }
+  .status.err { color: #d03b3b; }
+  .mail { display: flex; flex-direction: column; gap: 8px; }
+  .mail div { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
+  .mail small { color: var(--text-2); display: block; }
+
+  @media (max-width: 820px) {
+    body { height: auto; }
+    main { grid-template-columns: 1fr; }
+    #map { height: 46vh; order: -1; }
+    .side { border-right: 0; }
+    .list { overflow: visible; }
+    header, .filters { padding-left: 16px; padding-right: 16px; }
+    .tiles { margin-left: 0; }
+    .bar { grid-template-columns: 120px 1fr 28px; }
+  }
+
+  .tabs { display: inline-flex; background: var(--surface-2); border-radius: 10px; padding: 3px; }
+  .tabs a { text-decoration: none; color: var(--text-2); padding: 6px 14px; border-radius: 8px; }
+  .tabs a[aria-current] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.12); font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Distress map</h1>
+    <p id="built"></p>
+  </div>
+  <nav class="tabs"><a href="index.html" aria-current="page">Homes</a><a href="notes.html">Note deals</a></nav>
+  <div class="tiles" id="tiles"></div>
+</header>
+
+<div class="filters" role="search">
+  <input type="search" id="q" placeholder="Search address, owner, lender, unit…" aria-label="Search">
+  <span id="sigChips"></span>
+  <select id="type" aria-label="Home type"><option value="">All home types</option></select>
+  <select id="owner" aria-label="Owner">
+    <option value="">Any owner</option>
+    <option value="Person">Owned by a person</option>
+    <option value="Company">Owned by a company</option>
+  </select>
+  <select id="sort" aria-label="Sort">
+    <option value="new">Newest signal</option>
+    <option value="signals">Most signals</option>
+    <option value="comp_hi">Building price: high → low</option>
+    <option value="comp_lo">Building price: low → high</option>
+  </select>
+  <button class="chip" id="savedOnly" aria-pressed="false">★ Saved</button>
+  <button class="chip addbtn" id="addLp">+ Add lis pendens</button>
+  <span class="count" id="count"></span>
+</div>
+
+<main>
+  <section class="side">
+    <div class="hoods">
+      <h2>BY NEIGHBORHOOD · click to filter</h2>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+  <div id="map"></div>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Property details">
+  <div class="dhead">
+    <div><h2 id="dTitle"></h2><p id="dSub"></p></div>
+    <button class="starbtn" id="dStar" aria-pressed="false" title="Save">★</button>
+    <button class="x" id="dClose" aria-label="Close">×</button>
+  </div>
+  <div class="dbody" id="dBody"></div>
+</aside>
+
+<dialog id="lpDialog" aria-labelledby="lpTitle">
+  <form method="dialog" class="dlg" id="lpForm">
+    <div class="dlg-head"><h2 id="lpTitle">Add lis pendens</h2><button class="x" value="cancel" aria-label="Close">×</button></div>
+    <p class="note">Upload a list (PropertyShark export or any CSV with an address column), or type one in. Ones in your neighborhoods appear on the map with all the usual details.</p>
+    <label class="drop" id="drop">
+      <input type="file" id="lpFile" accept=".csv,text/csv" hidden>
+      <b>Upload a CSV</b><span id="lpFileName">Drop a file here or click to choose</span>
+    </label>
+    <div class="or">or add one</div>
+    <div class="grid2">
+      <label class="wide">Address<input name="address" placeholder="123 Berkeley Place" autocomplete="off"></label>
+      <label>Borough<select name="borough"><option>Brooklyn</option><option>Manhattan</option><option>Hoboken</option></select></label>
+      <label>Unit<input name="unit" placeholder="3F" autocomplete="off"></label>
+      <label>Filed<input name="filed" type="date"></label>
+      <label>Index #<input name="index" autocomplete="off"></label>
+      <label>Plaintiff (lender)<input name="plaintiff" autocomplete="off"></label>
+      <label>Defendant (owner)<input name="defendant" autocomplete="off"></label>
+    </div>
+    <p class="status" id="lpStatus" role="status"></p>
+    <div class="dlg-foot"><button class="chip" value="cancel">Cancel</button><button class="chip primary" id="lpSave" value="default">Add to map</button></div>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data.js"></script>
+<script>
+(() => {
+  const D = window.DEALS || { records: [], neighborhoods: [] };
+  const R = D.records;
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  const SIG = {
+    lis_pendens: { label: "Foreclosure filed", short: "Lis pendens", color: "--s-foreclosure",
+      why: "A lender has sued to foreclose and filed a notice of pendency. Imported from your list." },
+    sheriff_sale: { label: "Sheriff sale scheduled", short: "Sheriff sale", color: "--s-foreclosure",
+      why: "A New Jersey court ordered this sold at a sheriff's auction. The upset bid is the opening bid. If the judgment is small, it's usually a second loan, and the first mortgage can survive the sale." },
+    condo_lien: { label: "Condo charges lien", short: "Condo lien", color: "--s-condo",
+      why: "The condo board recorded a lien for unpaid common charges, and it hasn't been released. Owners behind on common charges are often behind on the mortgage too, and the board can foreclose on its lien." },
+    tax_lien: { label: "Tax lien sold", short: "Tax lien", color: "--s-tax",
+      why: "The city sold this property's unpaid property tax or water debt to a lien trust in its 2025 sale. The trust adds interest and can foreclose if it stays unpaid." },
+  };
+  // Map/legend groups (three categories keeps the palette distinguishable for everyone)
+  const GROUP = { lis_pendens: "foreclosure", sheriff_sale: "foreclosure", condo_lien: "condo", tax_lien: "tax" };
+  const GROUPS = [
+    { key: "foreclosure", label: "Foreclosure filed / sale", color: "--s-foreclosure" },
+    { key: "condo", label: "Condo charges lien", color: "--s-condo" },
+    { key: "tax", label: "Tax lien sold", color: "--s-tax" },
+  ];
+  const MTA = { "1":"#EE352E","2":"#EE352E","3":"#EE352E","4":"#00933C","5":"#00933C","6":"#00933C","7":"#B933AD",
+    A:"#0039A6",C:"#0039A6",E:"#0039A6",B:"#FF6319",D:"#FF6319",F:"#FF6319",M:"#FF6319",G:"#6CBE45",
+    J:"#996633",Z:"#996633",L:"#A7A9AC",N:"#FCCC0A",Q:"#FCCC0A",R:"#FCCC0A",W:"#FCCC0A",S:"#808183",SIR:"#0039A6" };
+
+  /* ---------- per-viewer state (filters + saved) ---------- */
+  const store = {
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem("distress:" + k)); return v ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem("distress:" + k, JSON.stringify(v)); } catch {} },
+  };
+  const S = Object.assign({ q: "", groups: { foreclosure: true, condo: true, tax: true }, hood: "", type: "", owner: "",
+    sort: "new", saved: false }, store.get("filters", {}));
+  let saved = new Set(store.get("saved", []));
+  const saveFilters = () => store.set("filters", S);
+
+  /* ---------- helpers ---------- */
+  const money = (n) => n == null ? "—" : n >= 1e6 ? "$" + (n / 1e6).toFixed(n >= 1e7 ? 1 : 2).replace(/\.?0+$/, "") + "M" : "$" + Math.round(n / 1000) + "K";
+  const fmtDate = (s) => { if (!s) return "—"; const d = new Date(s + "T12:00:00"); return isNaN(d) ? s : d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); };
+  const groupsOf = (r) => [...new Set(r.signals.map((s) => GROUP[s.type]))];
+  const mainGroup = (r) => GROUP[r.signals[0].type];
+  const haystack = (r) => (r.address + " " + (r.owner || "") + " " + r.neighborhood + " " +
+    r.signals.map((s) => Object.values(s.detail || {}).join(" ")).join(" ")).toLowerCase();
+  R.forEach((r) => { r._h = haystack(r); });
+
+  /* ---------- tiles ---------- */
+  function tiles() {
+    const t = $("tiles"); t.innerHTML = "";
+    const cnt = (g) => R.filter((r) => groupsOf(r).includes(g)).length;
+    const add = (n, label, color) => {
+      const d = el("div", "tile"); d.append(el("b", "", n.toLocaleString()));
+      const s = el("span"); if (color) { const dot = el("i", "dot"); dot.style.background = `var(${color})`; s.append(dot); }
+      s.append(label); d.append(s); t.append(d);
+    };
+    add(R.length, "properties");
+    GROUPS.forEach((g) => add(cnt(g.key), g.label, g.color));
+    add(R.filter((r) => r.owner_kind === "Person").length, "owned by a person");
+    const imp = R.filter((r) => r.signals.some((s) => s.type === "lis_pendens")).length;
+    $("built").textContent = `Built ${new Date(D.built).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })} · ` +
+      `condo liens since ${fmtDate(D.lien_since)} · ${imp ? imp + " imported lis pendens" : "no lis pendens imported yet (see imports/)"}`;
+  }
+
+  /* ---------- filter controls ---------- */
+  function controls() {
+    const box = $("sigChips"); box.innerHTML = "";
+    GROUPS.forEach((g) => {
+      const b = el("button", "chip"); b.setAttribute("aria-pressed", String(!!S.groups[g.key]));
+      const dot = el("i", "dot"); dot.style.background = `var(${g.color})`; b.append(dot, g.label);
+      b.onclick = () => { S.groups[g.key] = !S.groups[g.key]; b.setAttribute("aria-pressed", String(S.groups[g.key])); update(true); };
+      box.append(b);
+    });
+    const types = [...new Set(R.map((r) => r.home?.Type).filter((t) => t && !/^[A-Z]\d$/.test(t)))].sort();
+    types.forEach((t) => $("type").append(new Option(t, t)));
+    $("q").value = S.q; $("type").value = S.type; $("owner").value = S.owner; $("sort").value = S.sort;
+    $("savedOnly").setAttribute("aria-pressed", String(S.saved));
+    $("q").oninput = (e) => { S.q = e.target.value; update(true); };
+    $("type").onchange = (e) => { S.type = e.target.value; update(true); };
+    $("owner").onchange = (e) => { S.owner = e.target.value; update(true); };
+    $("sort").onchange = (e) => { S.sort = e.target.value; update(false); };
+    $("savedOnly").onclick = (e) => { S.saved = !S.saved; e.currentTarget.setAttribute("aria-pressed", String(S.saved)); update(true); };
+  }
+
+  function filtered(ignoreHood) {
+    const q = S.q.trim().toLowerCase();
+    return R.filter((r) =>
+      groupsOf(r).some((g) => S.groups[g]) &&
+      (ignoreHood || !S.hood || r.neighborhood === S.hood) &&
+      (!S.type || r.home?.Type === S.type) &&
+      (!S.owner || r.owner_kind === S.owner) &&
+      (!S.saved || saved.has(key(r))) &&
+      (!q || q.split(/\s+/).every((w) => r._h.includes(w))));
+  }
+  const key = (r) => r.address + "|" + (r.borough || "");
+  function sorted(list) {
+    const comp = (r) => r.sales?.comps_median ?? null;
+    const by = {
+      new: (a, b) => (b.date || "").localeCompare(a.date || ""),
+      signals: (a, b) => b.signals.length - a.signals.length || (b.date || "").localeCompare(a.date || ""),
+      comp_hi: (a, b) => (comp(b) ?? -1) - (comp(a) ?? -1),
+      comp_lo: (a, b) => (comp(a) ?? 1e12) - (comp(b) ?? 1e12),
+    }[S.sort];
+    return list.slice().sort(by);
+  }
+
+  /* ---------- neighborhood bars (single series: count per neighborhood) ---------- */
+  function bars() {
+    const counts = {};
+    filtered(true).forEach((r) => { counts[r.neighborhood] = (counts[r.neighborhood] || 0) + 1; });
+    const rows = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const max = Math.max(1, ...rows.map((r) => r[1]));
+    const box = $("bars"); box.innerHTML = "";
+    if (S.hood && !counts[S.hood]) rows.unshift([S.hood, 0]);
+    rows.forEach(([name, n]) => {
+      const b = el("button", "bar" + (S.hood === name ? " on" : ""));
+      b.setAttribute("aria-label", `${name}: ${n} properties. ${S.hood === name ? "Clear filter" : "Filter to this neighborhood"}`);
+      b.title = `${name}: ${n} ${n === 1 ? "property" : "properties"}`;
+      const tr = el("span", "track"), fill = el("span", "fill"); fill.style.width = (n / max * 100) + "%"; fill.style.display = "block";
+      tr.append(fill);
+      b.append(el("span", "lbl", name), tr, el("span", "n", n));
+      b.onclick = () => { S.hood = S.hood === name ? "" : name; update(true); };
+      box.append(b);
+    });
+  }
+
+  /* ---------- list ---------- */
+  let shown = 150, current = [];
+  function list() {
+    const box = $("list"); box.innerHTML = "";
+    if (!current.length) { box.append(el("div", "empty", "Nothing matches these filters.")); return; }
+    current.slice(0, shown).forEach((r) => box.append(card(r)));
+    if (current.length > shown) {
+      const m = el("button", "more", `Show ${Math.min(150, current.length - shown)} more`);
+      m.onclick = () => { shown += 150; list(); };
+      box.append(m);
+    }
+  }
+  function card(r) {
+    const c = el("div", "card"); c.tabIndex = 0; c.dataset.id = r.id;
+    const top = el("div", "top");
+    top.append(el("span", "addr", r.address), el("span", "when", fmtDate(r.date)));
+    const st = starButton(r); top.append(st);
+    const bits = [r.neighborhood, r.home?.Type, r.home?.["Size (sq ft)"] && !(r.home?.Type !== "Condo unit" && (r.building?.["Homes in building"] || 0) > 4) ? r.home["Size (sq ft)"].toLocaleString() + " sq ft" : null,
+      r.sales?.comps_median ? `bldg median ${money(r.sales.comps_median)}` : null].filter(Boolean);
+    const tags = el("div", "tags");
+    r.signals.forEach((s) => {
+      const t = el("span", "tag"); const dot = el("i", "dot"); dot.style.background = `var(${SIG[s.type].color})`;
+      t.append(dot, SIG[s.type].short); tags.append(t);
+    });
+    if (r.signals.some((s) => s.detail?.["Water/sewer debt only"] === "Yes")) tags.append(el("span", "tag", "Water debt only"));
+    if (r.owner_kind === "Person") tags.append(el("span", "tag", "Person owner"));
+    if (r.transit?.[0]) tags.append(el("span", "tag", `${r.transit[0].walk_min} min · ${r.transit[0].name}`));
+    c.append(top, el("div", "sub", bits.join(" · ")), tags);
+    c.onclick = (e) => { if (e.target.closest(".starbtn")) return; open(r); };
+    c.onkeydown = (e) => { if (e.key === "Enter") open(r); };
+    c.onmouseenter = () => highlight(r.id, true);
+    c.onmouseleave = () => highlight(r.id, false);
+    return c;
+  }
+  function starButton(r) {
+    const b = el("button", "starbtn", "★"); b.setAttribute("aria-pressed", String(saved.has(key(r))));
+    b.setAttribute("aria-label", "Save"); b.title = "Save";
+    b.onclick = (e) => { e.stopPropagation(); toggleSave(r); b.setAttribute("aria-pressed", String(saved.has(key(r)))); };
+    return b;
+  }
+  function toggleSave(r) {
+    const k = key(r); saved.has(k) ? saved.delete(k) : saved.add(k);
+    store.set("saved", [...saved]);
+    if (openId === r.id) $("dStar").setAttribute("aria-pressed", String(saved.has(k)));
+  }
+
+  /* ---------- map ---------- */
+  const map = L.map("map", { zoomControl: true, preferCanvas: true, maxZoom: 16 }).setView([40.73, -73.98], 12);
+  const dark = () => matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light" || document.documentElement.dataset.theme === "dark";
+  let tiles_ = null, refLayer = null;
+  function baseLayer() {
+    if (tiles_) map.removeLayer(tiles_);
+    const base = dark() ? "World_Dark_Gray_Base" : "World_Light_Gray_Base";
+    tiles_ = L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${base}/MapServer/tile/{z}/{y}/{x}`, {
+      maxZoom: 16, attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
+    }).addTo(map);
+    if (refLayer) map.removeLayer(refLayer);
+    refLayer = L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${dark() ? "World_Dark_Gray_Reference" : "World_Light_Gray_Reference"}/MapServer/tile/{z}/{y}/{x}`, {
+      maxZoom: 16, pane: "overlayPane",
+    }).addTo(map);
+  }
+  baseLayer();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { baseLayer(); drawMarkers(false); });
+  const layer = L.layerGroup().addTo(map);
+  const markers = new Map();
+  function drawMarkers(fit) {
+    layer.clearLayers(); markers.clear();
+    const surface = css("--surface");
+    current.forEach((r) => {
+      const color = css(GROUPS.find((g) => g.key === mainGroup(r)).color);
+      const m = L.circleMarker([r.lat, r.lng], { radius: 6, weight: 2, color: surface, fillColor: color, fillOpacity: 0.95 });
+      m.bindTooltip(`<b>${esc(r.address)}</b><br>${r.signals.map((s) => SIG[s.type].short).join(" · ")} · ${fmtDate(r.date)}`, { direction: "top", offset: [0, -6] });
+      m.on("click", () => open(r));
+      m.addTo(layer); markers.set(r.id, m);
+    });
+    if (fit && current.length) {
+      const b = L.latLngBounds(current.map((r) => [r.lat, r.lng]));
+      map.fitBounds(b.pad(0.08), { maxZoom: 15 });
+    }
+  }
+  function highlight(id, on) {
+    const m = markers.get(id); if (!m) return;
+    m.setStyle({ radius: on ? 10 : 6, weight: on ? 3 : 2 }); if (on) m.bringToFront();
+  }
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  /* ---------- detail drawer ---------- */
+  let openId = null;
+  function open(r) {
+    openId = r.id;
+    $("dTitle").textContent = r.address;
+    $("dSub").textContent = [...new Set([r.neighborhood, r.borough, r.building?.Zip].filter(Boolean))].join(" · ");
+    $("dStar").setAttribute("aria-pressed", String(saved.has(key(r))));
+    $("dStar").onclick = () => toggleSave(r);
+    const b = $("dBody"); b.innerHTML = "";
+
+    // photo: Google Street View at the property
+    const views = {
+      street: `https://maps.google.com/maps?q=&layer=c&cbll=${r.lat},${r.lng}&cbp=11,0,0,0,0&output=svembed`,
+      aerial: `https://maps.google.com/maps?q=${r.lat},${r.lng}&t=k&z=19&output=embed`,
+    };
+    const sv = el("iframe", "sv"); sv.loading = "lazy"; sv.title = "Photo of the building"; sv.src = views.street;
+    const seg = el("div", "seg");
+    [["street", "Street view"], ["aerial", "Aerial"]].forEach(([k, label], i) => {
+      const bt = el("button", "", label); bt.setAttribute("aria-pressed", String(i === 0));
+      bt.onclick = () => { sv.src = views[k]; seg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === bt))); };
+      seg.append(bt);
+    });
+    b.append(seg, sv);
+    const pl = el("div", "photo-links");
+    pl.innerHTML = `<a target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${r.lat},${r.lng}">Open full Street View</a>`;
+    b.append(pl);
+    b.append(unitPanel(r));
+
+    // signals
+    const sp = el("div", "panel"); sp.append(el("h3", "", "WHY IT'S HERE"));
+    r.signals.forEach((s) => {
+      const box = el("div", "sig"); box.style.setProperty("--sc", `var(${SIG[s.type].color})`);
+      box.append(el("h4", "", `${SIG[s.type].label} · ${fmtDate(s.date)}`), el("p", "why", SIG[s.type].why));
+      const dl = el("dl", "kv");
+      Object.entries(s.detail || {}).forEach(([k, v]) => {
+        if (v == null || v === "") return;
+        dl.append(el("dt", "", k));
+        const dd = el("dd");
+        if (/^https?:/.test(String(v))) { const a = el("a", "", "Open"); a.href = v; a.target = "_blank"; a.rel = "noopener"; dd.append(a); }
+        else dd.textContent = typeof v === "number" ? (/amount|price|lien/i.test(k) ? money(v) : v.toLocaleString()) : v;
+        dl.append(dd);
+      });
+      box.append(dl); sp.append(box);
+    });
+    b.append(sp);
+
+    // key facts
+    const fp = el("div", "panel"); fp.append(el("h3", "", "KEY FACTS"));
+    const facts = el("div", "facts");
+    const fact = (label, val) => { if (val == null || val === "" ) return; const f = el("div", "fact"); f.append(el("span", "", label), el("b", "", val)); facts.append(f); };
+    const h = r.home || {}, bl = r.building || {}, s = r.sales || {}, d = r.debt || {};
+    fact("Home type", h.Type);
+    const wholeBldg = h.Type !== "Condo unit" && (bl["Homes in building"] || 0) > 4;
+    fact(wholeBldg ? "Building size" : "Size", h["Size (sq ft)"] ? h["Size (sq ft)"].toLocaleString() + " sq ft" : null);
+    fact(`Median sale, ${s.comps_scope || "building"}`, s.comps_median ? money(s.comps_median) + ` (${s.comps_count})` : null);
+    fact("Last sale of this home", s.last_sale ? `${money(s.last_sale.price)} · ${new Date(s.last_sale.date).getFullYear()}` :
+      d.last_deed ? `${money(d.last_deed.price)} · ${new Date(d.last_deed.date).getFullYear()}` : null);
+    fact("Latest mortgage", d.latest_mortgage ? `${money(d.latest_mortgage.amount)} · ${new Date(d.latest_mortgage.date).getFullYear()}` : null);
+    fact("Mortgages since purchase", d.mortgages_since_purchase != null && d.last_deed ? String(d.mortgages_since_purchase) : null);
+    fact("City market value", h["City market value"] ? money(h["City market value"]) : null);
+    fact("Year built", bl["Year built"]);
+    fact("Floors", bl.Floors);
+    fact("Homes in building", bl["Homes in building"]);
+    fp.append(facts);
+    if (h["City market value"] && h.Type === "Condo unit")
+      fp.append(el("p", "note", "The city's market value for condos is set like a rental and runs far below what units actually sell for. Use the sales instead."));
+    b.append(fp);
+
+    // owner + how to reach them
+    const op = el("div", "panel"); op.append(el("h3", "", "OWNER"));
+    const nice = (x) => x ? x.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\bLlc\b/g, "LLC") : x;
+    op.append(el("div", "", `${nice(r.owner) || "Unknown"}${r.owner_kind ? " · " + (r.owner_kind === "Person" ? "a person" : "a company") : ""}`));
+    if (r.mail?.length) {
+      const m = el("div", "mail");
+      r.mail.forEach((x) => { const d = el("div"); d.append(el("small", "", `${x.source} · ${nice(x.name)}`), el("span", "", x.address)); m.append(d); });
+      op.append(el("p", "note", "Mailing addresses on public record:"), m);
+    }
+    op.append(el("p", "note", "Reach out by letter. Say you'd like to buy it to live in, and keep it honest. Brooklyn owners may be on the state's do-not-solicit list, so check before contacting them."));
+    b.append(op);
+
+    // comps
+    if (s.comps?.length) {
+      const cp = el("div", "panel"); cp.append(el("h3", "", `RECENT SALES IN ${s.comps_scope === "this building" ? "THIS BUILDING" : "THIS BLOCK"}`));
+      const t = el("table", "comps");
+      s.comps.forEach((c) => {
+        const tr = el("tr"); tr.append(el("td", "", c.address), el("td", "r", fmtDate(c.date)), el("td", "r", money(c.price)));
+        t.append(tr);
+      });
+      cp.append(t); b.append(cp);
+    }
+
+    // transit
+    if (r.transit?.length) {
+      const tp = el("div", "panel"); tp.append(el("h3", "", "TRANSIT"));
+      const tb = el("div", "transit");
+      r.transit.forEach((st) => {
+        const row = el("div", "stop");
+        const routes = st.routes.split(/\s+/).filter(Boolean);
+        routes.forEach((rt) => {
+          if (MTA[rt]) { const c = el("span", "route", rt.replace("SIR", "SI")); c.style.background = MTA[rt]; if ("NQRW".includes(rt)) c.style.color = "#191919"; row.append(c); }
+          else if (rt !== "·") row.append(el("span", "route pill", rt));
+        });
+        row.append(el("span", "", `${st.name} · ${st.walk_min} min walk`));
+        tb.append(row);
+      });
+      tp.append(tb); b.append(tp);
+    }
+
+    // links
+    const lp = el("div", "panel"); lp.append(el("h3", "", "LOOK IT UP"));
+    const lk = el("div", "links");
+    Object.entries(r.links || {}).forEach(([k, v]) => { const a = el("a", "", k); a.href = v; a.target = "_blank"; a.rel = "noopener"; lk.append(a); });
+    lp.append(lk); b.append(lp);
+
+    $("drawer").classList.add("open"); $("scrim").classList.add("open");
+    highlight(r.id, true);
+    // keep the property visible to the left of the drawer
+    const w = $("drawer").offsetWidth, mw = $("map").offsetWidth;
+    const shift = Math.max(0, w - (innerWidth - $("map").getBoundingClientRect().left - mw)) / 2;
+    map.panTo(map.unproject(map.project([r.lat, r.lng]).add([shift, 0])), { animate: true });
+  }
+  /* The home itself: shown whether or not it has ever been listed */
+  function unitPanel(r) {
+    const u = r.unit_info || {}, h = r.home || {}, s = r.sales || {}, bl = r.building || {};
+    const p = el("div", "panel unitp");
+    const isUnit = h.Type === "Condo unit";
+    p.append(el("h3", "", isUnit && r.unit ? `UNIT ${String(r.unit).toUpperCase()}` : "THE HOME"));
+    const row = el("div", "unitrow");
+    const left = el("div", "unitfacts");
+    const line1 = [u.floor ? `Floor ${u.floor}${u.floors ? " of " + u.floors : ""}` : null,
+      h["Size (sq ft)"] && isUnit ? h["Size (sq ft)"].toLocaleString() + " sq ft" : null,
+      u.beds_guess ? "likely " + u.beds_guess : null].filter(Boolean).join(" · ");
+    if (line1) left.append(el("div", "big", line1));
+    if (u.est_value) {
+      const ev = el("div", "est");
+      ev.append(el("span", "", "Estimated value "), el("b", "", money(u.est_value)));
+      left.append(ev, el("div", "note", `From $${u.ppsf.toLocaleString()}/sq ft, the median price of recent sales in this building.`));
+    }
+    if (s.own?.length) {
+      left.append(el("div", "note", "This home's own sales: " + s.own.map((o) => `${money(o.price)} (${new Date(o.date).getFullYear()})`).join(", ")));
+    } else if (r.debt?.last_deed) {
+      left.append(el("div", "note", `Bought for ${money(r.debt.last_deed.price)} in ${new Date(r.debt.last_deed.date).getFullYear()}.`));
+    }
+    row.append(left);
+    // where it sits in the building
+    if (u.floor && u.floors && u.floors >= 2) {
+      const stack = el("div", "stack"); stack.setAttribute("aria-label", `Floor ${u.floor} of ${u.floors}`);
+      stack.title = `Floor ${u.floor} of ${u.floors}`;
+      const n = Math.min(u.floors, 40), step = u.floors / n;
+      for (let i = n; i >= 1; i--) {
+        const lo = Math.round((i - 1) * step) + 1, hi = Math.round(i * step);
+        stack.append(el("i", u.floor >= lo && u.floor <= hi ? "on" : ""));
+      }
+      row.append(stack);
+    }
+    p.append(row);
+
+    // equivalent units that sold: past listings of these show what this one looks like
+    const sz = h["Size (sq ft)"];
+    const sameSize = (x) => sz && x.sqft && Math.abs(x.sqft - sz) / sz <= 0.12;
+    const unitList = (items) => {
+      const t = el("div", "samelist");
+      items.forEach((x) => {
+        const a = el("a", "sameunit"); a.href = x.link; a.target = "_blank"; a.rel = "noopener";
+        a.append(el("b", "", "#" + x.unit), el("span", "", [x.sqft ? x.sqft.toLocaleString() + " sq ft" : null, `${money(x.price)} · ${new Date(x.date).getFullYear()}`].filter(Boolean).join(" · ")));
+        if (sameSize(x)) a.append(el("em", "", "same size"));
+        a.append(el("span", "go", "Photos ↗"));
+        t.append(a);
+      });
+      return t;
+    };
+    const line = (u.same_line || []).slice().sort((a, b) => Math.abs((a.sqft || 1e9) - (sz || 0)) - Math.abs((b.sqft || 1e9) - (sz || 0)));
+    const lineMatches = line.some(sameSize);
+    if (line.length) {
+      p.append(el("div", "sub2", lineMatches || !sz
+        ? `Same line (${u.line}), usually the same layout. Their past listings show what this one looks like:`
+        : `Same line (${u.line}), but these are a different size, so the layout may not match:`));
+      p.append(unitList(line));
+    }
+    if (u.similar?.length) {
+      p.append(el("div", "sub2", `Similar-size units in this building (within 12% of ${sz.toLocaleString()} sq ft):`));
+      p.append(unitList(u.similar));
+    }
+    if (!line.length && !u.similar?.length && isUnit) {
+      p.append(el("div", "sub2", "No sales of matching units in this building since 2023. The building's recent sales are further down."));
+    }
+    if (r.unit_links) {
+      const ul = el("div", "links");
+      Object.entries(r.unit_links).forEach(([k, v]) => { const a = el("a", "", k === "StreetEasy listing history" ? "This unit on StreetEasy" : k); a.href = v; a.target = "_blank"; a.rel = "noopener"; ul.append(a); });
+      p.append(ul);
+    }
+    return p;
+  }
+
+  function close() {
+    $("drawer").classList.remove("open"); $("scrim").classList.remove("open");
+    if (openId != null) highlight(openId, false);
+    openId = null;
+    const sv = document.querySelector("#dBody iframe"); if (sv) sv.src = "about:blank";
+  }
+  $("dClose").onclick = close; $("scrim").onclick = close;
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+
+  /* ---------- update ---------- */
+  function update(refit) {
+    saveFilters();
+    current = sorted(filtered(false));
+    shown = 150;
+    $("count").textContent = `${current.length.toLocaleString()} shown`;
+    bars(); list(); drawMarkers(refit);
+  }
+
+  /* ---------- add lis pendens ---------- */
+  const dlg = $("lpDialog"); let lpFile = null;
+  $("addLp").onclick = () => { $("lpStatus").textContent = ""; $("lpStatus").className = "status"; dlg.showModal(); };
+  const setFile = (f) => { lpFile = f; $("lpFileName").textContent = f ? f.name : "Drop a file here or click to choose"; };
+  $("lpFile").onchange = (e) => setFile(e.target.files[0] || null);
+  const drop = $("drop");
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); setFile(e.dataTransfer.files[0] || null); };
+  $("lpSave").onclick = async (e) => {
+    e.preventDefault();
+    const form = $("lpForm"), st = $("lpStatus");
+    const entry = Object.fromEntries(["address", "borough", "unit", "filed", "plaintiff", "defendant", "index"].map((k) => [k, form.elements[k].value]));
+    let body;
+    if (lpFile) body = { csv: await lpFile.text(), name: lpFile.name };
+    else if (entry.address.trim()) body = { entry };
+    else { st.textContent = "Choose a CSV or type an address."; st.className = "status err"; return; }
+    st.className = "status"; st.textContent = "Adding and looking it up… this takes a few seconds.";
+    $("lpSave").disabled = true;
+    try {
+      const res = await fetch("/api/import", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(out.error || (res.status === 404 || res.status === 501 ? "SERVER" : "HTTP " + res.status));
+      st.textContent = (out.summary || "Added.") + " Reloading…";
+      setTimeout(() => location.reload(), 800);
+    } catch (err) {
+      st.className = "status err";
+      st.textContent = String(err.message).includes("SERVER") || err instanceof TypeError
+        ? "Adding needs the dashboard's own server. In Terminal: cd ~/Desktop/apps/nyc-deals && python3 serve.py"
+        : "Couldn't add it: " + err.message;
+    } finally { $("lpSave").disabled = false; }
+  };
+
+  // adding lis pendens needs the local server (serve.py); hide it on hosted copies
+  if (!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) $("addLp").style.display = "none";
+
+  tiles(); controls(); update(true);
+  setTimeout(() => map.invalidateSize(), 50);
+})();
+</script>
+</body>
+</html>
